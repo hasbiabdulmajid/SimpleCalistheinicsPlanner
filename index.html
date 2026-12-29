@@ -1350,10 +1350,11 @@
       background: #0a0a09;
       border: 2px solid var(--border-strong);
       border-radius: var(--radius-sm);
-      padding: 10px;
+      padding: 12px;
       display: flex;
       justify-content: center;
       align-items: center;
+      text-align: center;
       margin-bottom: 12px;
       box-shadow: inset 0 0 0 1px #1f1e1a;
       overflow: hidden;
@@ -1361,19 +1362,18 @@
     }
 
     #shareCanvas {
-      width: auto !important;
-      height: auto !important;
-      max-width: 100%;
-      max-height: min(46dvh, 420px);
       display: block;
-      object-fit: contain;
+      margin: 0 auto;
+      width: min(100%, 460px);
+      height: auto;
+      aspect-ratio: 4 / 5;
       border: 1.5px solid var(--border-strong);
       box-shadow: var(--shadow-hard-sm);
     }
 
     #shareCanvas.story-mode {
-      max-height: min(50dvh, 440px);
-      max-width: 100%;
+      width: min(100%, 390px);
+      aspect-ratio: 9 / 16;
     }
 
     @media (max-width: 600px) {
@@ -2701,6 +2701,7 @@
 
       function openShareModal() {
         shareModal.classList.add('open');
+        shareCanvas.classList.toggle('story-mode', shareFormat === 'story');
         drawShareCard();
       }
 
@@ -2735,9 +2736,12 @@
       function drawShareCard() {
         const W = 1080;
         const H = shareFormat === 'story' ? 1920 : 1350;
-        shareCanvas.width = W;
-        shareCanvas.height = H;
-        const ctx = shareCtx;
+
+        // Render full-resolution image on an offscreen canvas so export stays crisp
+        const offscreen = document.createElement('canvas');
+        offscreen.width = W;
+        offscreen.height = H;
+        const ctx = offscreen.getContext('2d');
 
         const showRank = document.getElementById('optRankXp').checked;
         const showStreak = document.getElementById('optStreak').checked;
@@ -3001,11 +3005,21 @@
           ctx.fillText('NO EXCUSES. JUST REPS.', W - padX, fy + 40);
           ctx.textAlign = 'left';
         }
+
+        // Draw downscaled, phone-friendly preview onto the visible #shareCanvas
+        const prevW = shareFormat === 'story' ? 468 : 540;
+        const prevH = shareFormat === 'story' ? 832 : 675;
+        shareCanvas.width = prevW;
+        shareCanvas.height = prevH;
+        shareCtx.clearRect(0, 0, prevW, prevH);
+        shareCtx.drawImage(offscreen, 0, 0, prevW, prevH);
+
+        return offscreen;
       }
 
       document.getElementById('btnDownloadPng').addEventListener('click', () => {
-        drawShareCard();
-        const url = shareCanvas.toDataURL('image/png');
+        const fullCanvas = drawShareCard();
+        const url = fullCanvas.toDataURL('image/png');
         const a = document.createElement('a');
         const isoDate = new Date().toISOString().slice(0, 10);
         a.href = url;
@@ -3015,12 +3029,12 @@
       });
 
       document.getElementById('btnCopyPng').addEventListener('click', () => {
-        drawShareCard();
+        const fullCanvas = drawShareCard();
         if (!navigator.clipboard || typeof ClipboardItem === 'undefined') {
           showToast('Copy unsupported — use Download PNG', 'rose');
           return;
         }
-        shareCanvas.toBlob(async (blob) => {
+        fullCanvas.toBlob(async (blob) => {
           if (!blob) {
             showToast('Failed to create image', 'rose');
             return;
