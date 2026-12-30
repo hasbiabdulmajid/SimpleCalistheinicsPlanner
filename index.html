@@ -4,1479 +4,622 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#141414" />
-  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="CaliRPG" />
-  <!-- Custom Inline SVG Calisthenics App Logo (Favicon & Apple Touch Icon) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='24' fill='%23141414'/%3E%3Crect x='10' y='10' width='172' height='172' rx='16' fill='none' stroke='%23F5A623' stroke-width='6'/%3E%3Cline x1='32' y1='52' x2='160' y2='52' stroke='%23EAE6DF' stroke-width='10' stroke-linecap='square'/%3E%3Cline x1='40' y1='52' x2='40' y2='86' stroke='%23EAE6DF' stroke-width='6'/%3E%3Cline x1='152' y1='52' x2='152' y2='86' stroke='%23EAE6DF' stroke-width='6'/%3E%3Ccircle cx='96' cy='78' r='13' fill='%23F5A623'/%3E%3Cpath d='M68 54 L80 96 L112 96 L124 54' fill='none' stroke='%23F5A623' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M96 96 L96 132 L78 160 M96 132 L114 160' fill='none' stroke='%23F5A623' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='24' fill='%23141414'/%3E%3Crect x='10' y='10' width='172' height='172' rx='16' fill='none' stroke='%23F5A623' stroke-width='6'/%3E%3Cline x1='32' y1='52' x2='160' y2='52' stroke='%23EAE6DF' stroke-width='10' stroke-linecap='square'/%3E%3Cline x1='40' y1='52' x2='40' y2='86' stroke='%23EAE6DF' stroke-width='6'/%3E%3Cline x1='152' y1='52' x2='152' y2='86' stroke='%23EAE6DF' stroke-width='6'/%3E%3Ccircle cx='96' cy='78' r='13' fill='%23F5A623'/%3E%3Cpath d='M68 54 L80 96 L112 96 L124 54' fill='none' stroke='%23F5A623' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M96 96 L96 132 L78 160 M96 132 L114 160' fill='none' stroke='%23F5A623' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <!-- Inline Standalone PWA Manifest -->
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Calisthenics%20RPG%20%E2%80%94%20Field%20Manual%22%2C%22short_name%22%3A%22CaliRPG%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23141414%22%2C%22theme_color%22%3A%22%23141414%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520192%2520192%27%253E%253Crect%2520width%3D%27192%27%2520height%3D%27192%27%2520rx%3D%2724%27%2520fill%3D%27%2523141414%27%2F%253E%253Crect%2520x%3D%2710%27%2520y%3D%2710%27%2520width%3D%27172%27%2520height%3D%27172%27%2520rx%3D%2716%27%2520fill%3D%27none%27%2520stroke%3D%27%2523F5A623%27%2520stroke-width%3D%276%27%2F%253E%253Cline%2520x1%3D%2732%27%2520y1%3D%2752%27%2520x2%3D%27160%27%2520y2%3D%2752%27%2520stroke%3D%27%2523EAE6DF%27%2520stroke-width%3D%2710%27%2F%253E%253Ccircle%2520cx%3D%2796%27%2520cy%3D%2778%27%2520r%3D%2713%27%2520fill%3D%27%2523F5A623%27%2F%253E%253Cpath%2520d%3D%27M68%252054%2520L80%252096%2520L112%252096%2520L124%252054%27%2520fill%3D%27none%27%2520stroke%3D%27%2523F5A623%27%2520stroke-width%3D%2710%27%2520stroke-linecap%3D%27round%27%2520stroke-linejoin%3D%27round%27%2F%253E%253Cpath%2520d%3D%27M96%252096%2520L96%2520132%2520L78%2520160%2520M96%2520132%2520L114%2520160%27%2520fill%3D%27none%27%2520stroke%3D%27%2523F5A623%27%2520stroke-width%3D%2710%27%2520stroke-linecap%3D%27round%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D" />
-  <title>Calisthenics RPG — Field Manual & Log</title>
+  <title>Calisthenics RPG Tracker — Field Manual</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='22' fill='%23141414'/%3E%3Crect x='14' y='24' width='100' height='10' rx='5' fill='%23f5a623'/%3E%3Ccircle cx='64' cy='50' r='11' fill='%23ece8df'/%3E%3Cpath d='M36 30L50 62L64 62L78 62L92 30' fill='none' stroke='%23ece8df' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M52 62L46 106M76 62L82 106' fill='none' stroke='%23ece8df' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='22' fill='%23141414'/%3E%3Crect x='14' y='24' width='100' height='10' rx='5' fill='%23f5a623'/%3E%3Ccircle cx='64' cy='50' r='11' fill='%23ece8df'/%3E%3Cpath d='M36 30L50 62L64 62L78 62L92 30' fill='none' stroke='%23ece8df' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M52 62L46 106M76 62L82 106' fill='none' stroke='%23ece8df' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Calisthenics%20RPG%20Tracker%22%2C%22short_name%22%3A%22CaliRPG%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23141414%22%2C%22theme_color%22%3A%22%23141414%22%7D" />
   <style>
     :root {
-      /* Industrial Brutalist / Analog Gym Palette */
-      --bg: #141414;
-      --bg-elevated: #1E1E1E;
-      --bg-card: #1E1E1E;
-      --bg-card-hover: #262522;
-      --bg-input: #0e0e0c;
-      --border: #2f2d28;
-      --border-strong: #4a463d;
-
-      --text: #EAE6DF;
-      --text-muted: #8e8a80;
-      --text-dim: #625e55;
-
-      /* Accents: No neon, no purple gradients */
-      --amber: #F5A623;
-      --amber-dark: #b37812;
-      --sage: #6b9e78;
-      --sage-dim: rgba(107, 158, 120, 0.14);
-      --crimson: #c84b31;
-      --crimson-dim: rgba(200, 75, 49, 0.15);
-      --steel: #6a8d9e;
-      --copper: #c97a40;
-
-      /* Crisp sharp corners */
-      --radius: 3px;
-      --radius-sm: 2px;
-      --nav-height: 64px;
-      --hud-height: 78px;
-
-      /* Tactile hard offset shadows */
-      --shadow-hard: 3px 3px 0px #080807;
-      --shadow-hard-sm: 2px 2px 0px #080807;
-      --shadow-hard-amber: 3px 3px 0px #7a4f06;
-
-      --font-sans: "Arial Narrow", "Roboto Condensed", Impact, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --bg: #121212;
+      --bg-card: #1b1b1b;
+      --bg-input: #232323;
+      --border: #2e2e2e;
+      --border-strong: #454545;
+      --text: #ece8df;
+      --text-muted: #9e9a91;
+      --text-dim: #66635d;
+      --amber: #f5a623;
+      --amber-dark: #9c6812;
+      --sage: #6ea87a;
+      --crimson: #c95a46;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --shadow-hard-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    button, a, label, input, select {
-      touch-action: manipulation;
-    }
-
-    button {
-      font-family: inherit;
-      -webkit-appearance: none;
-      appearance: none;
-    }
-
-    button:active:not(:disabled) {
-      transform: scale(0.98);
-      filter: brightness(1.06);
-    }
-
-    button:disabled {
-      opacity: 0.48;
-      cursor: not-allowed;
-      filter: grayscale(0.25);
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0;
       padding: 0;
-      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
       max-width: 100%;
-      background-color: var(--bg);
-      /* Subtle field-manual dot/grid texture */
-      background-image:
-        linear-gradient(rgba(240, 236, 225, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(240, 236, 225, 0.025) 1px, transparent 1px);
-      background-size: 20px 20px;
-      color: var(--text);
-      font-family: var(--font-body);
-      min-height: 100vh;
-      overflow-x: hidden;
-      line-height: 1.4;
     }
 
-    /* App Container */
-    .app-shell {
-      width: 100%;
-      max-width: 720px;
-      margin: 0 auto;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      padding-top: calc(var(--hud-height) + env(safe-area-inset-top, 0px) + 14px);
-      padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 28px);
-      padding-left: 12px;
-      padding-right: 12px;
-      overflow-x: hidden;
-    }
-
-    /* Top Persistent HUD - Athlete ID Placard */
-    .hud {
+    /* Fixed Top HUD */
+    .hud-bar {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       z-index: 40;
-      background: #161512;
-      border-bottom: 2px solid var(--border-strong);
-      padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 8px;
-      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.65);
-    }
-
-    .hud-inner {
-      max-width: 720px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .hud-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .player-badge {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .level-orb {
-      width: 38px;
-      height: 38px;
-      border-radius: var(--radius-sm);
-      background: var(--amber);
-      color: #0e0e0c;
-      border: 2px solid #0e0e0c;
-      outline: 1.5px solid var(--amber);
-      font-family: var(--font-mono);
-      font-weight: 900;
-      font-size: 17px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: var(--shadow-hard-sm);
-      flex-shrink: 0;
-    }
-
-    .player-info {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
-    }
-
-    .player-title {
-      font-family: var(--font-sans);
-      font-size: 14px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.9px;
-      color: var(--text);
-    }
-
-    .player-sub {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--amber);
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .hud-stats {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .stat-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--bg-input);
-      border: 1.5px solid var(--border-strong);
-      padding: 4px 8px;
-      border-radius: var(--radius-sm);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      text-transform: uppercase;
-    }
-
-    .stat-pill.streak {
-      color: var(--amber);
-      border-color: var(--amber-dark);
-    }
-
-    .stat-pill.workouts {
-      color: var(--text);
-    }
-
-    /* Segmented Mechanical XP Bar */
-    .xp-bar-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .xp-track {
-      flex: 1;
-      height: 10px;
-      background: var(--bg-input);
-      border: 1.5px solid var(--border-strong);
-      border-radius: 1px;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .xp-fill {
-      height: 100%;
-      width: 0%;
-      background: repeating-linear-gradient(
-        90deg,
-        var(--amber) 0px,
-        var(--amber) 10px,
-        var(--bg-input) 10px,
-        var(--bg-input) 12px
-      );
-      transition: width 0.35s steps(12, end);
-    }
-
-    .xp-label {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: var(--text-muted);
-      font-weight: 700;
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-      text-transform: uppercase;
-    }
-
-    /* Bottom Navigation - Stamped Tactile Tabs */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 40;
-      min-height: var(--nav-height);
-      background: #161512;
-      border-top: 2px solid var(--border-strong);
-      display: flex;
-      justify-content: center;
-      padding: 0 8px env(safe-area-inset-bottom, 0px);
-    }
-
-    .bottom-nav-inner {
-      width: 100%;
-      max-width: 720px;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 6px;
-      padding: 6px 0;
-    }
-
-    .nav-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--text-muted);
-      border-radius: 6px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      min-height: 48px;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
-      padding: 6px 4px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .nav-btn svg {
-      width: 18px;
-      height: 18px;
-    }
-
-    .nav-btn.active {
-      color: #111110;
-      background: var(--amber);
-      border-color: var(--amber);
-      box-shadow: 0 2px 10px rgba(245, 166, 35, 0.28);
-    }
-
-    .bottom-nav-inner {
-      width: 100%;
-      max-width: 720px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      padding: 6px 0;
-    }
-
-    .nav-btn {
-      background: var(--bg-input);
-      border: 1.5px solid var(--border);
-      color: var(--text-muted);
-      border-radius: var(--radius-sm);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.1s ease;
-      padding: 4px;
-    }
-
-    .nav-btn svg {
-      width: 18px;
-      height: 18px;
-    }
-
-    .nav-btn.active {
-      color: #0e0e0c;
-      background: var(--amber);
-      border-color: #0e0e0c;
-      box-shadow: 2px 2px 0px #080807;
-    }
-
-    /* Tabs */
-    .tab-panel {
-      display: none;
-      animation: snapIn 0.16s ease;
-    }
-    .tab-panel.active {
-      display: block;
-    }
-
-    @keyframes snapIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Section Headers */
-    .section-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      margin: 4px 0 12px;
-      padding-bottom: 8px;
+      background: rgba(18, 18, 18, 0.96);
       border-bottom: 1.5px solid var(--border);
-      gap: 10px;
-    }
-
-    .section-title {
-      margin: 0;
-      font-family: var(--font-sans);
-      font-size: 22px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      line-height: 1;
-    }
-
-    .section-sub {
-      margin: 4px 0 0;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-    }
-
-    /* Cards */
-    .card {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 13px;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow-hard);
-    }
-
-    .card.boss {
-      border-color: var(--crimson);
-      border-left: 5px solid var(--crimson);
-      background: #1f1715;
-    }
-
-    /* Day Selector Strip */
-    .day-strip {
+      padding: calc(env(safe-area-inset-top, 0px) + 8px) 14px 8px;
       display: flex;
-      gap: 5px;
-      margin-bottom: 14px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      padding-bottom: 3px;
-    }
-
-    .day-strip::-webkit-scrollbar {
-      display: none;
-    }
-
-    .day-pill {
-      flex: 1 0 46px;
-      min-height: 44px;
-      background: var(--bg-elevated);
-      border: 1.5px solid var(--border);
-      color: var(--text-muted);
-      border-radius: var(--radius-sm);
-      padding: 8px 4px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
       justify-content: center;
-      gap: 4px;
-      box-shadow: var(--shadow-hard-sm);
-      transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
-      flex-shrink: 0;
     }
-
-    .day-pill .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: transparent;
-      border: 1px solid transparent;
-    }
-
-    .day-pill.today:not(.active) {
-      border-color: var(--amber-dark);
-      color: var(--text);
-    }
-
-    .day-pill.today:not(.active) .dot {
-      background: var(--amber);
-    }
-
-    .day-pill.done:not(.active) .dot {
-      background: var(--sage);
-    }
-
-    .day-pill.boss-day:not(.active) {
-      border-color: var(--crimson);
-      color: #f39c88;
-    }
-
-    .day-pill.active {
-      background: #f59e0b;
-      color: #111111;
-      border-color: #f59e0b;
-      font-weight: 900;
-      box-shadow: 0 0 0 2px #111111, 0 0 0 3.5px #f59e0b;
-    }
-
-    .day-pill.active span {
-      color: #111111;
-    }
-
-    .day-pill.active .dot {
-      background: #111111;
-    }
-
-    .day-pill.active.today .dot {
-      background: #111111;
-      box-shadow: 0 0 0 2px #f59e0b;
-    }
-
-    .day-pill.active.done .dot {
-      background: #111111;
-      border-color: #111111;
-    }
-
-    .icon-chip-btn {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-      border-radius: 6px;
-      padding: 6px 12px;
-      min-height: 36px;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
-    }
-
-    .icon-chip-btn:hover {
-      background: rgba(255, 255, 255, 0.09);
-      border-color: var(--amber-dark);
-    }
-
-    .btn {
+    .hud-inner {
       width: 100%;
-      min-height: 46px;
-      border: 1px solid var(--border-strong);
-      border-radius: 6px;
-      padding: 12px 16px;
-      font-family: var(--font-sans);
-      font-size: 15px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
-      transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
-    }
-
-    .btn-sm {
-      min-height: 40px;
-      padding: 9px 12px;
-      font-size: 13px;
-      letter-spacing: 0.5px;
-    }
-
-    .btn-primary {
-      background: var(--sage);
-      border-color: rgba(255, 255, 255, 0.12);
-      color: #0d140f;
-      box-shadow: 0 2px 10px rgba(107, 158, 120, 0.25);
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      filter: brightness(1.06);
-    }
-
-    .btn-amber {
-      background: var(--amber);
-      border-color: rgba(255, 255, 255, 0.16);
-      color: #111110;
-      box-shadow: 0 2px 10px rgba(245, 166, 35, 0.28);
-    }
-
-    .btn-amber:hover:not(:disabled) {
-      filter: brightness(1.06);
-    }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.04);
-      border-color: var(--border-strong);
-      color: var(--text);
-      box-shadow: none;
-    }
-
-    .btn-ghost:hover:not(:disabled) {
-      background: rgba(255, 255, 255, 0.09);
-      border-color: var(--text-muted);
-    }
-
-    .btn-danger {
-      background: var(--crimson-dim);
-      border-color: rgba(200, 75, 49, 0.55);
-      color: #f39c88;
-      box-shadow: none;
-    }
-
-    .btn-danger:hover:not(:disabled) {
-      background: rgba(200, 75, 49, 0.28);
-      border-color: var(--crimson);
-    }
-
-    .ex-header > div:first-child {
-      flex: 1 1 180px;
-      min-width: 0;
-    }
-
-    .node-name {
-    .ex-quick-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-
-    .icon-chip-btn {
-      background: var(--bg-input);
-      border: 1.5px solid var(--border-strong);
-      color: var(--text);
-      border-radius: var(--radius-sm);
-      padding: 6px 10px;
-      min-height: 36px;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      box-shadow: var(--shadow-hard-sm);
-      transition: transform 0.08s ease;
-    }
-
-    .node-sub {
-    .btn {
-      width: 100%;
-      min-height: 44px;
-      border: 2px solid #0e0e0c;
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
-      font-family: var(--font-sans);
-      font-size: 15px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.9px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: var(--shadow-hard);
-      transition: transform 0.08s ease, box-shadow 0.08s ease;
-    }
-
-    .node-right {
-    .skill-path-card {
-      margin-bottom: 16px;
-      padding: 12px;
-    }
-
-    .path-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 14px;
-      padding-bottom: 8px;
-      border-bottom: 1.5px dashed var(--border-strong);
-    }
-
-    .path-title {
-      font-family: var(--font-sans);
-      font-size: 16px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .skill-chain {
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      position: relative;
-    }
-
-    .skill-node-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      position: relative;
-      padding-left: 24px;
-      padding-bottom: 10px;
-    }
-
-    .skill-node-wrap:last-child {
-      padding-bottom: 0;
-    }
-
-    .skill-connector {
-      position: absolute;
-      left: 7px;
-      top: -10px;
-      width: 3px;
-      height: calc(50% + 10px);
-      background: var(--border-strong);
-      z-index: 1;
-    }
-
-    .skill-node-wrap:not(:last-child)::after {
-      content: "";
-      position: absolute;
-      left: 7px;
-      top: calc(50% - 5px);
-      bottom: 0;
-      width: 3px;
-      background: var(--border-strong);
-      z-index: 1;
-    }
-
-    .skill-node-wrap.unlocked:not(:last-child)::after {
-      background: var(--sage);
-    }
-
-    .skill-connector.lit {
-      background: var(--sage);
-    }
-
-    .skill-node-dot {
-      position: absolute;
-      left: 2px;
-      top: calc(50% - 5px);
-      transform: translateY(-50%);
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-      background: var(--bg-input);
-      border: 2.5px solid var(--border-strong);
-      z-index: 2;
-    }
-
-    .skill-node-wrap:last-child .skill-node-dot {
-      top: 50%;
-    }
-
-    .skill-node-wrap.unlocked .skill-node-dot {
-      background: var(--sage);
-      border-color: var(--sage);
-    }
-
-    .skill-node-wrap.progress .skill-node-dot {
-      background: var(--amber);
-      border-color: var(--amber);
-    }
-
-    .skill-node-wrap.boss-wrap .skill-node-dot {
-      border-color: var(--crimson);
-      background: var(--crimson-dim);
-    }
-
-    .skill-node {
-      width: 100%;
-      min-height: 68px;
-      margin: 0;
-      background: var(--bg-input);
-      border: 1.5px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
-      color: var(--text);
-      text-align: left;
-      cursor: pointer;
+      max-width: 720px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      box-sizing: border-box;
-      transition: border-color 0.12s ease, background-color 0.12s ease;
     }
-
-    .skill-node.unlocked {
-      border-color: var(--sage);
-      background: var(--sage-dim);
-    }
-
-    .skill-node.progress {
-      border-color: var(--amber);
-      background: rgba(245, 166, 35, 0.08);
-    }
-
-    .skill-node.boss-node {
-      border-color: var(--crimson);
-      background: var(--crimson-dim);
-    }
-
-    .node-body {
-      flex: 1;
-      min-width: 0;
+    .hud-xp-wrap { flex: 1; min-width: 0; }
+    .hud-top-row {
       display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .node-name {
-      font-family: var(--font-sans);
-      font-size: 15px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: var(--text);
-      line-height: 1.2;
-    }
-
-    .node-sub {
+      justify-content: space-between;
+      align-items: center;
       font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 3px;
-      line-height: 1.3;
+      font-weight: 800;
+      margin-bottom: 4px;
     }
-
-    .node-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      justify-content: center;
-      gap: 4px;
-      min-width: 82px;
-      flex-shrink: 0;
+    .xp-track {
+      width: 100%;
+      height: 8px;
+      background: #262626;
+      border-radius: 3px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
     }
-
-    .node-pr {
+    .xp-fill {
+      height: 100%;
+      background: var(--amber);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .streak-pill {
       font-family: var(--font-mono);
       font-size: 12px;
-      font-weight: 800;
-      color: var(--amber);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    .node-status {
-      font-family: var(--font-mono);
-      font-size: 9px;
       font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--text-dim);
-      border: 1px solid var(--border);
-      padding: 2px 6px;
-      display: inline-block;
-      min-width: 68px;
-      text-align: center;
+      padding: 6px 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--amber-dark);
+      border-radius: 6px;
+      color: var(--amber);
       white-space: nowrap;
     }
 
-    .skill-connector {
-      position: absolute;
-      left: 7px;
-      top: -10px;
-      width: 3px;
-      height: calc(100% + 10px);
-      background: var(--border-strong);
-      z-index: 1;
+    /* Main Shell */
+    .app-shell {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: calc(env(safe-area-inset-top, 0px) + 68px) 12px calc(env(safe-area-inset-bottom, 0px) + 84px);
     }
 
-    .skill-connector.lit {
-      background: var(--sage);
-    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
 
-    .skill-node-dot {
-      position: absolute;
-      left: 2px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .section-title { margin: 0; font-size: 22px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.02em; }
+    .section-sub { margin: 3px 0 0; font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .card.boss { border-color: var(--crimson); }
+
+    .quest-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .quest-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 3px;
       background: var(--bg-input);
-      border: 2.5px solid var(--border-strong);
-      z-index: 2;
+      border: 1px solid var(--border-strong);
+      color: var(--amber);
+      margin-bottom: 6px;
+    }
+    .quest-xp-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--sage);
+      background: rgba(110, 168, 122, 0.12);
+      border: 1px solid var(--sage);
+      padding: 4px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .muted-note { margin: 4px 0 0; font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+
+    /* Day Strip */
+    .day-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .day-strip::-webkit-scrollbar { display: none; }
+    .day-pill {
+      flex: 0 0 auto;
+      min-width: 58px;
+      padding: 8px 6px;
+      border-radius: 6px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .day-pill.today { border-color: var(--amber-dark); color: var(--text); }
+    .day-pill.done { border-color: var(--sage); }
+    .day-pill.boss-day { border-color: var(--crimson); }
+    .day-pill.active {
+      background: var(--amber);
+      color: #111111;
+      border-color: var(--amber);
+      font-weight: 900;
+      box-shadow: 0 0 0 2px #121212, 0 0 0 3.5px var(--amber);
     }
 
-    .skill-node-wrap.unlocked .skill-node-dot {
+    /* Modern Industrial Buttons */
+    .btn, .icon-chip-btn, .preset-chip, .close-btn, .format-btn {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      border-radius: 6px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+    .btn:active, .icon-chip-btn:active, .preset-chip:active, .close-btn:active {
+      transform: scale(0.98);
+    }
+    .btn {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      font-size: 13px;
+      text-transform: uppercase;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text);
+    }
+    .btn-primary {
       background: var(--sage);
       border-color: var(--sage);
+      color: #111111;
     }
-
-    .skill-node-wrap.progress .skill-node-dot {
+    .btn-amber {
       background: var(--amber);
       border-color: var(--amber);
+      color: #111111;
     }
-
-    .skill-node-wrap.boss-wrap .skill-node-dot {
-      border-color: var(--crimson);
-      background: var(--crimson-dim);
-    }
-
-    .skill-node {
-      width: 100%;
-      min-height: 56px;
-      margin-bottom: 10px;
+    .btn-ghost {
       background: var(--bg-input);
-      border: 1.5px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
+      border-color: var(--border-strong);
       color: var(--text);
-      text-align: left;
+    }
+    .btn-danger {
+      background: rgba(201, 90, 70, 0.15);
+      border-color: var(--crimson);
+      color: #f39c88;
+    }
+    .icon-chip-btn {
+      min-height: 36px;
+      padding: 6px 10px;
+      font-size: 11px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+    .preset-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 10px 0;
+    }
+    .preset-chip {
+      min-height: 38px;
+      padding: 6px 11px;
+      font-size: 11px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+    }
+    .preset-chip.active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #111111;
+    }
+
+    /* Exercise Cards */
+    .ex-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .ex-quick-btns { display: flex; gap: 6px; }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 3px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+    }
+    .tag-push { color: #f5a623; border-color: #9c6812; }
+    .tag-pull { color: #6ea87a; border-color: #467350; }
+    .tag-leg { color: #7aa7e0; border-color: #3f6391; }
+    .tag-core { color: #d98ad4; border-color: #82497e; }
+    .set-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 9px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    .set-row input[type="checkbox"] {
+      width: 20px; height: 20px;
+      accent-color: var(--amber);
       cursor: pointer;
+    }
+    .set-row input[type="text"] {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      outline: none;
+    }
+
+    /* Skill Tree */
+    .skill-branch { margin-bottom: 16px; }
+    .skill-branch-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--amber);
+      text-transform: uppercase;
+      margin: 0 0 8px;
+      letter-spacing: 0.05em;
+    }
+    .skill-timeline {
+      position: relative;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .skill-timeline::before {
+      content: "";
+      position: absolute;
+      left: 6px; top: 10px; bottom: 10px;
+      width: 2px;
+      background: var(--border-strong);
+    }
+    .skill-node {
+      position: relative;
+      min-height: 68px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      transition: border-color 0.12s ease, background-color 0.12s ease;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      cursor: pointer;
     }
-
-    .skill-node.unlocked {
-      border-color: var(--sage);
-      background: var(--sage-dim);
+    .skill-node::before {
+      content: "";
+      position: absolute;
+      left: -18px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      border: 2px solid var(--bg);
     }
-
-    .skill-node.progress {
-      border-color: var(--amber);
-      background: rgba(245, 166, 35, 0.08);
-    }
-
-    .skill-node.boss-node {
-      border-color: var(--crimson);
-      background: var(--crimson-dim);
-    }
-
-    .node-body {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .node-name {
-      font-family: var(--font-sans);
-      font-size: 15px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: var(--text);
-    }
-
-    .node-sub {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
+    .skill-node.mastered { border-color: var(--sage); }
+    .skill-node.mastered::before { background: var(--sage); }
+    .skill-node.active { border-color: var(--amber); }
+    .skill-node.active::before { background: var(--amber); }
     .node-right {
+      min-width: 78px;
+      text-align: right;
       display: flex;
       flex-direction: column;
       align-items: flex-end;
       gap: 4px;
-      flex-shrink: 0;
     }
 
-    .node-pr {
+    /* Timers */
+    .timer-display {
       font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--amber);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .node-status {
-      font-family: var(--font-mono);
-      font-size: 9px;
+      font-size: clamp(38px, 12vw, 56px);
       font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--text-dim);
-      border: 1px solid var(--border);
-      padding: 2px 5px;
-      display: inline-block;
-    }
-
-    .skill-node.unlocked .node-status { color: var(--sage); border-color: var(--sage); }
-    .skill-node.progress .node-status { color: var(--amber); border-color: var(--amber); }
-    .skill-node.boss-node .node-status { color: #f39c88; border-color: var(--crimson); }
-
-    /* Timers - Vintage Seiko / Casio Gym Stopwatch */
-    .timer-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: var(--bg-input);
-      padding: 4px;
-      border-radius: var(--radius-sm);
+      text-align: center;
+      letter-spacing: 0.04em;
+      padding: 18px 10px;
+      background: #101210;
       border: 1.5px solid var(--border-strong);
-      margin-bottom: 14px;
+      border-radius: 8px;
+      color: var(--amber);
+      margin: 10px 0;
     }
+    .timer-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-    .timer-mode-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--text-muted);
-      padding: 10px;
-      border-radius: 5px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .timer-mode-btn.active {
-      background: var(--amber);
-      color: #111110;
-      border-color: var(--amber);
-      box-shadow: 0 2px 8px rgba(245, 166, 35, 0.25);
-    }
-
-    .timer-mode-btn.active {
-      background: var(--amber);
-      color: #0e0e0c;
-      border-color: #0e0e0c;
-      box-shadow: 2px 2px 0px #080807;
-    }
-
-    .ring-wrap {
-      position: relative;
-      width: min(228px, 72vw);
-      height: min(228px, 72vw);
-      margin: 12px auto 18px;
+    /* Bottom Navigation (5 tabs) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 40;
+      background: rgba(18, 18, 18, 0.96);
+      border-top: 1.5px solid var(--border);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
       display: flex;
-      align-items: center;
       justify-content: center;
-      background: #0b0b09;
-      border: 3px solid var(--border-strong);
+    }
+    .bottom-nav-inner {
+      width: 100%;
+      max-width: 720px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+      padding: 6px;
+    }
+    .nav-btn {
+      min-height: 48px;
+      background: transparent;
+      border: none;
       border-radius: 6px;
-      box-shadow: inset 0 0 0 3px #161512, inset 0 4px 18px rgba(0, 0, 0, 0.85);
-    }
-
-    .ring-svg {
-      width: 92%;
-      height: 92%;
-      transform: rotate(-90deg);
-    }
-
-    .ring-bg {
-      fill: none;
-      stroke: #1f1e1a;
-      stroke-width: 10;
-    }
-
-    .ring-progress {
-      fill: none;
-      stroke: var(--amber);
-      stroke-width: 10;
-      stroke-linecap: butt;
-      transition: stroke-dashoffset 0.15s linear, stroke 0.2s ease;
-    }
-
-    .ring-center {
-      position: absolute;
-      inset: 0;
+      color: var(--text-muted);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
-    }
-
-    .timer-state-label {
+      gap: 3px;
       font-family: var(--font-mono);
       font-size: 10px;
-      font-weight: 900;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--amber);
-      margin-bottom: 4px;
-    }
-
-    .timer-digits {
-      font-family: var(--font-mono);
-      font-size: clamp(34px, 11vw, 46px);
-      font-weight: 900;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -1px;
-      line-height: 1;
-      color: var(--text);
-    }
-
-    .timer-digits .tenths {
-      font-size: clamp(18px, 6vw, 24px);
-      color: var(--text-muted);
-    }
-
-    .preset-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .preset-chip {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-strong);
-      color: var(--text-muted);
-      border-radius: 6px;
-      padding: 8px 13px;
-      min-height: 44px;
-      min-width: 48px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
-      display: inline-flex;
+      touch-action: manipulation;
+    }
+    .nav-btn svg { width: 19px; height: 19px; }
+    .nav-btn.active { color: var(--amber); background: rgba(245, 166, 35, 0.1); }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 80;
+      display: none;
       align-items: center;
       justify-content: center;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      padding: 12px;
     }
-
-    .preset-chip.active {
-      background: rgba(245, 166, 35, 0.14);
-      border-color: var(--amber);
-      color: var(--amber);
-    }
-
-    .field-label {
+    .modal-backdrop.open { display: flex; }
     .modal-sheet {
       width: calc(100vw - 20px);
       max-width: 480px;
       max-height: 92dvh;
       overflow-y: auto;
-      background: var(--bg-elevated);
-      border: 2px solid var(--border-strong);
-      border-radius: var(--radius);
-      padding: 14px;
-      box-shadow: 4px 4px 0px #080807;
-      animation: snapIn 0.16s ease;
-    }
-
-    .text-input, .select-input {
-      width: 100%;
-      background: var(--bg-input);
+      background: var(--bg-card);
       border: 1.5px solid var(--border-strong);
-      color: var(--text);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      font-family: var(--font-mono);
-      font-size: 14px;
-      font-weight: 700;
-      outline: none;
+      border-radius: 10px;
+      padding: 16px;
     }
-
-    .text-input:focus, .select-input:focus {
-      border-color: var(--amber);
-    }
-
-    .status-pills {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    .status-pill-btn {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-strong);
-      color: var(--text-muted);
-      border-radius: 6px;
-      padding: 10px 6px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .status-pill-btn.active.locked { border-color: var(--text); color: var(--text); background: rgba(255, 255, 255, 0.08); }
-    .status-pill-btn.active.progress { border-color: var(--amber); color: var(--amber); background: rgba(245, 166, 35, 0.14); }
-    .status-pill-btn.active.unlocked { border-color: var(--sage); color: var(--sage); background: var(--sage-dim); }
-
-    .close-btn {
-      width: 36px;
-      height: 36px;
-      min-width: 36px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-strong);
-      border-radius: 6px;
-      color: var(--text);
-      font-size: 20px;
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
-    }
-
-    .close-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: var(--amber-dark);
-    }
-
-    .format-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: var(--bg-input);
-      padding: 4px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      margin-bottom: 12px;
-    }
-
-    .format-btn {
-      min-height: 40px;
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--text-muted);
-      border-radius: 6px;
-      padding: 8px 10px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .format-btn.active {
-      background: var(--amber);
-      border-color: var(--amber);
-      color: #111110;
-      box-shadow: 0 2px 8px rgba(245, 166, 35, 0.25);
-    }
-
-    .share-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .toggle-grid {
+    .modal-header {
       display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 4px;
-    }
-
-    .brutalist-toggle {
-      display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: flex-start;
       gap: 10px;
-      min-height: 42px;
-      padding: 8px 12px;
-      background: rgba(255, 255, 255, 0.03);
+      margin-bottom: 12px;
+    }
+    .modal-title { margin: 0; font-size: 17px; font-weight: 900; text-transform: uppercase; }
+    .close-btn {
+      min-width: 36px; min-height: 36px;
+      background: var(--bg-input);
       border: 1px solid var(--border-strong);
-      border-radius: 6px;
+      color: var(--text);
+      font-size: 18px;
+    }
+    .field-label {
+      display: block;
       font-family: var(--font-mono);
       font-size: 11px;
-      font-weight: 700;
-      color: var(--text);
-      cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .brutalist-toggle:hover {
-      background: rgba(255, 255, 255, 0.06);
-      border-color: var(--amber-dark);
-    }
-
-    .brutalist-toggle input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--amber);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    /* Toast */
-    .toast-wrap {
-      position: fixed;
-      top: calc(var(--hud-height) + 12px);
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 70;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      pointer-events: none;
-      width: calc(100% - 24px);
-      max-width: 420px;
-    }
-
-    .toast {
-      background: #161512;
-      border: 2px solid var(--amber);
-      color: var(--text);
-      padding: 9px 14px;
-      border-radius: var(--radius-sm);
-      font-family: var(--font-mono);
-      font-size: 12px;
       font-weight: 800;
-      text-transform: uppercase;
-      box-shadow: var(--shadow-hard);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      animation: snapIn 0.18s ease;
-    }
-
-    .toast.emerald { border-color: var(--sage); }
-    .toast.cyan { border-color: var(--steel); }
-    .toast.rose { border-color: var(--crimson); }
-
-    .muted-note {
-      font-size: 12px;
       color: var(--text-muted);
-      margin: 6px 0 0;
+      text-transform: uppercase;
+      margin: 8px 0 6px;
     }
 
-    /* Share Card Modal & Brutalist Toggles */
-    .share-modal-sheet {
-      width: calc(100vw - 20px);
-      max-width: 560px;
-      max-height: 92dvh;
-      overflow-y: auto;
-      padding: 14px;
-    }
-
+    /* Share Card Preview */
     .share-preview-wrap {
-      background: #0a0a09;
-      border: 2px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      padding: 12px;
       display: flex;
       justify-content: center;
       align-items: center;
-      text-align: center;
-      margin-bottom: 12px;
-      box-shadow: inset 0 0 0 1px #1f1e1a;
-      overflow: hidden;
+      margin: 10px 0;
       width: 100%;
     }
-
     #shareCanvas {
       display: block;
       margin: 0 auto;
-      width: min(100%, 460px);
+      width: min(100%, 300px);
       height: auto;
       aspect-ratio: 4 / 5;
       border: 1.5px solid var(--border-strong);
       box-shadow: var(--shadow-hard-sm);
     }
-
     #shareCanvas.story-mode {
-      width: min(100%, 390px);
+      width: min(100%, 230px);
       aspect-ratio: 9 / 16;
     }
-
-    @media (max-width: 600px) {
-      :root {
-        --shadow-hard: 2px 2px 0px #080807;
-        --shadow-hard-sm: 1.5px 1.5px 0px #080807;
-      }
-
-      .app-shell {
-        padding-left: 10px;
-        padding-right: 10px;
-      }
-
-      .hud {
-        padding-left: 10px;
-        padding-right: 10px;
-      }
-
-      .card {
-        padding: 11px;
-      }
-
-      .section-header {
-        flex-wrap: wrap;
-        align-items: center;
-      }
-
-      .quest-banner {
-        flex-wrap: wrap;
-      }
-
-      .timer-controls,
-      .data-actions,
-      .share-actions,
-      .format-switch {
-        grid-template-columns: 1fr;
-      }
-
-      .skill-node {
-        flex-wrap: wrap;
-        min-height: 82px;
-        padding: 12px;
-      }
-
-      .node-right {
-        width: 100%;
-        min-width: 0;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        border-top: 1px dashed var(--border);
-        padding-top: 8px;
-        margin-top: 4px;
-        text-align: left;
-      }
+    .format-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .format-btn {
+      min-height: 40px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      font-size: 12px;
     }
+    .format-btn.active { background: var(--amber); border-color: var(--amber); color: #111; }
+
+    /* Bundle, Recommendations, Library & Records */
+    .bundle-grid { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+    .bundle-card {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 12px 14px;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .bundle-card:hover, .bundle-card.selected {
+      border-color: var(--amber);
+      background: rgba(245, 166, 35, 0.08);
+    }
+    .rec-banner {
+      background: #171b18;
+      border: 1.5px solid var(--sage);
+      border-left: 4px solid var(--sage);
+      border-radius: 4px;
+      padding: 9px 11px;
+      margin-bottom: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .rec-banner.warn {
+      background: #1d1a14;
+      border-color: var(--amber-dark);
+      border-left-color: var(--amber);
+    }
+    .diff-badge {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 900;
+      text-transform: uppercase;
+      padding: 2px 5px;
+      border-radius: 2px;
+      border: 1px solid var(--border-strong);
+    }
+    .diff-beginner { color: var(--sage); border-color: var(--sage); }
+    .diff-intermediate { color: var(--amber); border-color: var(--amber-dark); }
+    .diff-advanced { color: #f39c88; border-color: var(--crimson); }
+    .lib-item, .record-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border);
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px) + 64px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg-card);
+      border: 1.5px solid var(--amber);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 6px;
+      z-index: 100;
+      display: none;
+    }
+    .toast.show { display: block; }
   </style>
 </head>
 <body>
-
-  <!-- Top Persistent HUD -->
-  <header class="hud">
+  <!-- Fixed HUD -->
+  <header class="hud-bar">
     <div class="hud-inner">
-      <div class="hud-top">
-        <div class="player-badge">
-          <div class="level-orb" id="hudLevel">1</div>
-          <div class="player-info">
-            <span class="player-title" id="hudRank">Novice Athlete</span>
-            <span class="player-sub" id="hudTotalXp">0 Total XP</span>
-          </div>
+      <div class="hud-xp-wrap">
+        <div class="hud-top-row">
+          <span id="hudLevel">LVL 1</span>
+          <span id="hudXpText">0 / 200 XP</span>
         </div>
-        <div class="hud-stats">
-          <div class="stat-pill streak" title="Current Workout Streak">
-            <span>🔥</span><span id="hudStreak">0</span>
-          </div>
-          <div class="stat-pill workouts" title="Total Completed Quests">
-            <span>⚔️</span><span id="hudWorkouts">0</span>
-          </div>
-        </div>
+        <div class="xp-track"><div class="xp-fill" id="hudXpFill"></div></div>
       </div>
-      <div class="xp-bar-wrap">
-        <div class="xp-track">
-          <div class="xp-fill" id="hudXpFill"></div>
-        </div>
-        <span class="xp-label" id="hudXpLabel">0 / 250 XP</span>
-      </div>
+      <div class="streak-pill" id="hudStreak">🔥 0d</div>
     </div>
   </header>
 
-  <!-- Toast Notifications -->
-  <div class="toast-wrap" id="toastWrap"></div>
+  <div class="toast" id="toast"></div>
 
-  <!-- Main Content -->
   <main class="app-shell">
-
     <!-- TAB 1: QUESTS -->
     <section id="tab-quests" class="tab-panel active">
       <div class="section-header">
         <div>
           <h1 class="section-title">Daily Quests</h1>
-          <p class="section-sub">Tap a day to train. Check off sets to earn XP.</p>
+          <p class="section-sub">Bundle: <span id="activeBundleLabel" style="color:var(--amber);font-weight:800;">INTERMEDIATE</span></p>
         </div>
-        <button class="icon-chip-btn" id="btnResetDay" title="Reset today's checkboxes">↺ Reset</button>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="icon-chip-btn" id="btnEditMenu" title="Customize today's exercises">✎ Edit Menu</button>
+          <button class="icon-chip-btn" id="btnResetDay" title="Reset today's checkboxes">↺ Reset</button>
+        </div>
       </div>
 
       <div class="day-strip" id="dayStrip"></div>
@@ -1492,20 +635,17 @@
         </div>
       </div>
 
+      <div class="rec-banner" id="questRecBanner"></div>
       <div id="exerciseList"></div>
-
-      <button class="btn btn-primary" id="btnCompleteQuest" style="margin-top: 8px;">
-        ✅ Complete Daily Quest (+150 XP Bonus)
-      </button>
-      <p class="muted-note" style="text-align:center;" id="questStatusNote"></p>
+      <button class="btn btn-primary" id="btnCompleteQuest">Complete Daily Quest</button>
     </section>
 
-    <!-- TAB 2: SKILL TREE -->
+    <!-- TAB 2: SKILLS -->
     <section id="tab-skills" class="tab-panel">
       <div class="section-header">
         <div>
           <h1 class="section-title">Skill Tree</h1>
-          <p class="section-sub">Tap any node to update PR or unlock mastery.</p>
+          <p class="section-sub">Tap any node to toggle Locked / Active / Mastered.</p>
         </div>
       </div>
       <div id="skillTreeContainer"></div>
@@ -1515,140 +655,74 @@
     <section id="tab-timers" class="tab-panel">
       <div class="section-header">
         <div>
-          <h1 class="section-title">Training Timers</h1>
-          <p class="section-sub">Audio cues & vibration enabled for hands-free sets.</p>
+          <h1 class="section-title">Timers</h1>
+          <p class="section-sub">Rest countdown & static hold stopwatch.</p>
         </div>
-        <button class="icon-chip-btn" id="btnSoundToggle">🔊 Sound</button>
       </div>
-
-      <div class="timer-switch">
-        <button class="timer-mode-btn active" id="modeRestBtn">⏱ Rest Timer</button>
-        <button class="timer-mode-btn hold-tab" id="modeHoldBtn">🧘 Static Hold</button>
-      </div>
-
-      <!-- REST TIMER PANEL -->
-      <div class="card" id="restTimerPanel">
+      <div class="card">
+        <span class="field-label" style="margin-top:0;">Rest Timer</span>
+        <div class="timer-display" id="restDisplay">01:30</div>
         <div class="preset-row" id="restPresets">
-          <button class="preset-chip" data-sec="30">30s</button>
           <button class="preset-chip" data-sec="60">60s</button>
           <button class="preset-chip active" data-sec="90">90s</button>
-          <button class="preset-chip" data-sec="120">120s</button>
-          <button class="preset-chip" data-sec="180">180s</button>
+          <button class="preset-chip" data-sec="120">2m</button>
+          <button class="preset-chip" data-sec="180">3m</button>
         </div>
-
-        <div class="ring-wrap">
-          <svg class="ring-svg" viewBox="0 0 220 220">
-            <circle class="ring-bg" cx="110" cy="110" r="96"></circle>
-            <circle class="ring-progress" id="restRingProgress" cx="110" cy="110" r="96" stroke-dasharray="603.18" stroke-dashoffset="0"></circle>
-          </svg>
-          <div class="ring-center">
-            <div class="timer-state-label" id="restStateLabel">READY</div>
-            <div class="timer-digits" id="restDigits">01:30</div>
-          </div>
-        </div>
-
-        <div class="preset-row">
-          <button class="preset-chip" id="restMinus15">-15s</button>
-          <button class="preset-chip" id="restPlus15">+15s</button>
-        </div>
-
-        <div class="timer-controls">
-          <button class="btn btn-primary" id="restStartPauseBtn">Start</button>
-          <button class="btn btn-ghost" id="restResetBtn">Reset</button>
+        <div class="timer-btn-row">
+          <button class="btn btn-amber" id="btnRestToggle">Start</button>
+          <button class="btn btn-ghost" id="btnRestReset">Reset</button>
         </div>
       </div>
 
-      <!-- STATIC HOLD TIMER PANEL -->
-      <div class="card" id="holdTimerPanel" style="display:none;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <div>
-            <span style="font-size:11px; font-weight:800; color:var(--text-muted); text-transform:uppercase;">Prep Countdown</span>
-            <div class="preset-row" id="prepPresets" style="justify-content:flex-start; margin:4px 0 0;">
-              <button class="preset-chip amber" data-prep="0">0s</button>
-              <button class="preset-chip amber" data-prep="3">3s</button>
-              <button class="preset-chip amber active" data-prep="5">5s</button>
-            </div>
-          </div>
-          <div>
-            <span style="font-size:11px; font-weight:800; color:var(--text-muted); text-transform:uppercase;">Target Alert</span>
-            <div class="preset-row" id="targetPresets" style="justify-content:flex-start; margin:4px 0 0;">
-              <button class="preset-chip amber" data-target="0">Off</button>
-              <button class="preset-chip amber active" data-target="10">10s</button>
-              <button class="preset-chip amber" data-target="15">15s</button>
-              <button class="preset-chip amber" data-target="20">20s</button>
-              <button class="preset-chip amber" data-target="30">30s</button>
-            </div>
-          </div>
+      <div class="card">
+        <span class="field-label" style="margin-top:0;">Static Hold Timer (3s Prep)</span>
+        <div class="timer-display" id="holdDisplay">00.0s</div>
+        <div class="timer-btn-row">
+          <button class="btn btn-primary" id="btnHoldToggle">Start Hold</button>
+          <button class="btn btn-ghost" id="btnHoldReset">Reset</button>
         </div>
-
-        <div class="ring-wrap">
-          <svg class="ring-svg" viewBox="0 0 220 220">
-            <circle class="ring-bg" cx="110" cy="110" r="96"></circle>
-            <circle class="ring-progress" id="holdRingProgress" cx="110" cy="110" r="96" stroke="#f59e0b" stroke-dasharray="603.18" stroke-dashoffset="603.18"></circle>
-          </svg>
-          <div class="ring-center">
-            <div class="timer-state-label" id="holdStateLabel">READY</div>
-            <div class="timer-digits" id="holdDigits">00<span class="tenths">.0s</span></div>
-          </div>
-        </div>
-
-        <div class="timer-controls">
-          <button class="btn btn-amber" id="holdStartBtn">Start Hold</button>
-          <button class="btn btn-ghost" id="holdResetBtn">Reset</button>
-        </div>
-
-        <button class="btn btn-primary" id="holdLogBtn" style="margin-top:10px;" disabled>
-          💾 Stop & Log Hold to Skill
-        </button>
       </div>
     </section>
 
-    <!-- TAB 4: HISTORY & DATA -->
+    <!-- TAB 4: RECORD (EXERCISE PRs) -->
+    <section id="tab-records" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">PR Records</h1>
+          <p class="section-sub">Personal records for every exercise, auto-saved from quests.</p>
+        </div>
+      </div>
+      <div id="recordsFilterRow" class="preset-row" style="justify-content:flex-start; margin-bottom:10px;">
+        <button class="preset-chip active" data-recfilter="all">All</button>
+        <button class="preset-chip" data-recfilter="beginner">Beginner</button>
+        <button class="preset-chip" data-recfilter="intermediate">Intermediate</button>
+        <button class="preset-chip" data-recfilter="advanced">Advanced</button>
+      </div>
+      <div class="card">
+        <div id="recordsList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: HISTORY & DATA -->
     <section id="tab-history" class="tab-panel">
       <div class="section-header">
         <div>
-          <h1 class="section-title">History & Stats</h1>
-          <p class="section-sub">Your local progress log & JSON backup.</p>
+          <h1 class="section-title">History & Data</h1>
+          <p class="section-sub">Completed workouts, backups & share cards.</p>
         </div>
       </div>
-
-      <div class="stats-grid">
-        <div class="stat-box">
-          <div class="stat-box-val amber" id="statLevel">1</div>
-          <div class="stat-box-label">Player Level</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-box-val" id="statXp">0</div>
-          <div class="stat-box-label">Total XP</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-box-val emerald" id="statSkills">0 / 18</div>
-          <div class="stat-box-label">Skills Mastered</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-box-val violet" id="statWorkouts">0</div>
-          <div class="stat-box-label">Quests Cleared</div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3 style="margin:0 0 10px; font-size:15px; font-weight:800;">Recent Workout Log</h3>
-        <div id="historyList"></div>
-      </div>
-
       <div class="card">
         <h3 style="margin:0 0 10px; font-size:15px; font-weight:800;">Data Backup & Management</h3>
+        <button class="btn btn-ghost" style="margin-bottom:10px;" id="btnChangeBundle">🎯 Change Training Bundle</button>
         <button class="btn btn-amber" style="margin-bottom:10px;" id="btnOpenShareCard">📸 Export Share Card (PNG)</button>
-        <div class="data-actions">
-          <button class="btn btn-ghost btn-sm" style="width:100%;" id="btnExportJson">⬇ Export JSON</button>
-          <button class="btn btn-ghost btn-sm" style="width:100%;" id="btnImportJson">⬆ Import JSON</button>
-        </div>
-        <input type="file" id="importFileInput" accept="application/json" style="display:none;" />
-        <button class="btn btn-danger btn-sm" style="width:100%;" id="btnResetAll">⚠ Reset All Progress</button>
-        <p class="muted-note">All data is stored locally in your browser's localStorage.</p>
+        <button class="btn btn-ghost" style="margin-bottom:10px;" id="btnExportJson">↓ Export JSON Backup</button>
+        <button class="btn btn-danger" id="btnWipeData">Wipe All Local Data</button>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 8px; font-size:15px; font-weight:800;">Recent Sessions</h3>
+        <div id="historyList"></div>
       </div>
     </section>
-
   </main>
 
   <!-- Bottom Navigation -->
@@ -1660,11 +734,15 @@
       </button>
       <button class="nav-btn" data-tab="skills">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="19" r="3"/><line x1="12" y1="8" x2="6" y2="16"/><line x1="12" y1="8" x2="18" y2="16"/></svg>
-        <span>Skill Tree</span>
+        <span>Skills</span>
       </button>
       <button class="nav-btn" data-tab="timers">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3L2 6"/><path d="M22 6l-3-3"/><line x1="10" y1="2" x2="14" y2="2"/></svg>
         <span>Timers</span>
+      </button>
+      <button class="nav-btn" data-tab="records">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55-.47.98-.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+        <span>Record</span>
       </button>
       <button class="nav-btn" data-tab="history">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
@@ -1673,259 +751,181 @@
     </div>
   </nav>
 
-  <!-- Skill Edit Modal -->
-  <div class="modal-backdrop" id="skillModal">
+  <!-- First-Time Bundle Selection Modal -->
+  <div class="modal-backdrop" id="bundleModal">
     <div class="modal-sheet">
       <div class="modal-header">
         <div>
-          <h3 class="modal-title" id="modalSkillName">Skill</h3>
-          <p class="muted-note" id="modalSkillCriteria"></p>
+          <h3 class="modal-title">Select Training Bundle</h3>
+          <p class="muted-note">Auto-fills your weekly quests. You can edit any day anytime.</p>
         </div>
-        <button class="close-btn" id="closeSkillModal">×</button>
+        <button class="close-btn" id="closeBundleModal" style="display:none;">×</button>
       </div>
-
-      <label class="field-label">Mastery Status</label>
-      <div class="status-pills" id="modalStatusPills">
-        <button class="status-pill-btn locked" data-status="locked">🔒 Locked</button>
-        <button class="status-pill-btn progress" data-status="progress">⚡ In Progress</button>
-        <button class="status-pill-btn unlocked" data-status="unlocked">✅ Mastered</button>
-      </div>
-
-      <label class="field-label" id="modalPrLabel">Current PR (Reps or Seconds)</label>
-      <input type="text" class="text-input" id="modalPrInput" placeholder="e.g., 8 reps or 15s" />
-
-      <div style="margin-top: 16px; display:flex; gap:10px;">
-        <button class="btn btn-primary" id="saveSkillModalBtn">Save Progress</button>
+      <div class="bundle-grid">
+        <button class="bundle-card" data-bundle="beginner">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:16px; text-transform:uppercase; color:var(--sage);">Beginner</strong>
+            <span class="diff-badge diff-beginner">+10 XP / SET</span>
+          </div>
+          <span class="muted-note">Foundation & tendon prep: Dead hangs, push-ups, chin-ups, goblet squats, hollow holds.</span>
+        </button>
+        <button class="bundle-card" data-bundle="intermediate">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:16px; text-transform:uppercase; color:var(--amber);">Intermediate</strong>
+            <span class="diff-badge diff-intermediate">+15–20 XP / SET</span>
+          </div>
+          <span class="muted-note">Muscle-Up & Front Lever prep: Pull-ups, chest-to-bar, pike/diamond push-ups, tuck FL, L-sit.</span>
+        </button>
+        <button class="bundle-card" data-bundle="advanced">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:16px; text-transform:uppercase; color:#f39c88;">Advanced</strong>
+            <span class="diff-badge diff-advanced">+25–30 XP / SET</span>
+          </div>
+          <span class="muted-note">High intensity & explosive work: High pull-ups, negative MU, adv. tuck FL, dragon flags.</span>
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- Log Hold Modal -->
-  <div class="modal-backdrop" id="logHoldModal">
-    <div class="modal-sheet">
+  <!-- Edit Daily Menu Modal -->
+  <div class="modal-backdrop" id="menuEditorModal">
+    <div class="modal-sheet" style="max-width:540px;">
       <div class="modal-header">
         <div>
-          <h3 class="modal-title">Log Static Hold</h3>
-          <p class="muted-note">Recorded: <strong style="color:var(--amber);" id="loggedHoldDisplay">0.0s</strong> (+15 XP)</p>
+          <h3 class="modal-title" id="menuEditorTitle">Edit Daily Menu</h3>
+          <p class="muted-note">Add or remove exercises categorized by difficulty.</p>
         </div>
-        <button class="close-btn" id="closeLogHoldModal">×</button>
+        <button class="close-btn" id="closeMenuEditor">×</button>
       </div>
-
-      <label class="field-label">Assign to Skill</label>
-      <select class="select-input" id="logHoldSkillSelect"></select>
-
-      <div style="margin-top: 16px;">
-        <button class="btn btn-amber" id="confirmLogHoldBtn">💾 Save PR & Claim +15 XP</button>
+      <div class="rec-banner" id="editorRecBanner"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <span class="field-label" style="margin:0;">Current Exercises</span>
+        <button class="icon-chip-btn" id="btnAutofillDay">↺ Reset Day to Bundle</button>
       </div>
+      <div id="editorCurrentList" style="margin-bottom:14px;"></div>
+      <span class="field-label">Exercise Library</span>
+      <div class="preset-row" id="libFilterRow" style="justify-content:flex-start; margin-bottom:8px;">
+        <button class="preset-chip active" data-diff="all">All</button>
+        <button class="preset-chip" data-diff="beginner">Beginner</button>
+        <button class="preset-chip" data-diff="intermediate">Intermediate</button>
+        <button class="preset-chip" data-diff="advanced">Advanced</button>
+      </div>
+      <div id="editorLibraryList" style="max-height:240px; overflow-y:auto;"></div>
     </div>
   </div>
 
   <!-- Share Card Modal -->
-  <div class="modal-backdrop" id="shareCardModal">
-    <div class="modal-sheet share-modal-sheet">
+  <div class="modal-backdrop" id="shareModal">
+    <div class="modal-sheet">
       <div class="modal-header">
         <div>
           <h3 class="modal-title">Export Share Card</h3>
-          <p class="muted-note">Toggle sections below. Crisp PNG generated locally.</p>
+          <p class="muted-note">Preview scaled for mobile. Downloads at full 1080px.</p>
         </div>
         <button class="close-btn" id="closeShareModal">×</button>
       </div>
-
-      <div class="format-switch">
-        <button class="format-btn active" id="fmtFeedBtn" data-fmt="feed">4:5 Feed (1080×1350)</button>
-        <button class="format-btn" id="fmtStoryBtn" data-fmt="story">9:16 Story (1080×1920)</button>
+      <div class="format-row">
+        <button class="format-btn active" data-fmt="feed">4:5 Feed</button>
+        <button class="format-btn" data-fmt="story">9:16 Story</button>
       </div>
-
       <div class="share-preview-wrap">
-        <canvas id="shareCanvas" width="1080" height="1350"></canvas>
+        <canvas id="shareCanvas" width="360" height="450"></canvas>
       </div>
-
-      <div class="toggle-grid">
-        <label class="brutalist-toggle">
-          <span>Rank, Level & Segmented XP Bar</span>
-          <input type="checkbox" id="optRankXp" checked />
-        </label>
-        <label class="brutalist-toggle">
-          <span>Workout Streak & Total Sessions</span>
-          <input type="checkbox" id="optStreak" checked />
-        </label>
-        <label class="brutalist-toggle">
-          <span>Today's Completed Exercises & Sets</span>
-          <input type="checkbox" id="optWorkout" checked />
-        </label>
-        <label class="brutalist-toggle">
-          <span>Skill Tree Milestones (MU & FL)</span>
-          <input type="checkbox" id="optSkills" checked />
-        </label>
-        <label class="brutalist-toggle">
-          <span>Date Stamp & Field Log Watermark</span>
-          <input type="checkbox" id="optFooter" checked />
-        </label>
-      </div>
-
-      <div class="share-actions">
-        <button class="btn btn-amber" id="btnDownloadPng">⬇ Download PNG</button>
-        <button class="btn btn-ghost" id="btnCopyPng">📋 Copy Image</button>
+      <div class="timer-btn-row" style="margin-top:10px;">
+        <button class="btn btn-amber" id="btnDownloadShare">Download PNG</button>
+        <button class="btn btn-ghost" id="btnCopyShare">Close</button>
       </div>
     </div>
   </div>
 
   <script>
-    (() => {
-      const STORAGE_KEY = 'calisthenics_rpg_tracker_v1';
-      const RING_CIRCUMFERENCE = 2 * Math.PI * 96; // 603.18
+    (function () {
+      const STORAGE_KEY = 'calirpg_state_v1';
 
-      const RANKS = [
-        'Novice Athlete',
-        'Bar Apprentice',
-        'Iron Challenger',
-        'Gravity Defier',
-        'Calisthenics Knight',
-        'Lever Tactician',
-        'Muscle-Up Master',
-        'Apex Bodyweight Legend'
-      ];
-
-      // Weekly Plan
       const WEEK_PLAN = [
-        {
-          dayIndex: 1, short: 'Mon', name: 'Monday – Pull (Bar & Back)', badge: 'PULL + CORE', type: 'regular', bonusXp: 150,
-          desc: 'Build pulling strength and scapular stability for Chest-to-Bar and Muscle-Up power, finished with anti-extension core work.',
-          exercises: [
-            { id: 'mon_ctb', name: 'Chest-to-Bar Pull-ups', target: '3 × 5–8', eq: ['BAR'], sets: 3, defaultVal: '6 reps', xp: 20, isStatic: false },
-            { id: 'mon_pull', name: 'Regular Pull-ups', target: '3 × 6–10', eq: ['BAR'], sets: 3, defaultVal: '8 reps', xp: 15, isStatic: false },
-            { id: 'mon_chin', name: 'Chin-ups', target: '3 × 8–10', eq: ['BAR'], sets: 3, defaultVal: '8 reps', xp: 15, isStatic: false },
-            { id: 'mon_dbrow', name: 'Dumbbell Rows', target: '3 × 10–12 / arm', eq: ['DB'], sets: 3, defaultVal: '12 reps', xp: 15, isStatic: false },
-            { id: 'mon_scap', name: 'Dead Hangs / Active Scapula Pulls', target: '3 × 20–30s', eq: ['BAR'], sets: 3, defaultVal: '25s', xp: 15, isStatic: true },
-            { id: 'mon_hlr', name: 'Hanging Leg Raises', target: '3 × 8–12', eq: ['BAR'], sets: 3, defaultVal: '10 reps', xp: 15, isStatic: false, isCore: true },
-            { id: 'mon_hrock', name: 'Hollow Body Rocks', target: '3 × 15–20s', eq: ['BW'], sets: 3, defaultVal: '20s', xp: 15, isStatic: true, isCore: true }
-          ]
-        },
-        {
-          dayIndex: 2, short: 'Tue', name: 'Tuesday – Push (Chest, Shoulders, Triceps)', badge: 'PUSH + CORE', type: 'regular', bonusXp: 150,
-          desc: 'Overhead pressing and strict push-up strength paired with straight-arm core tension.',
-          exercises: [
-            { id: 'tue_pike', name: 'Pike Push-ups', target: '3 × 6–10', eq: ['BW'], sets: 3, defaultVal: '8 reps', xp: 20, isStatic: false },
-            { id: 'tue_diam', name: 'Diamond Push-ups', target: '3 × 8–12', eq: ['BW'], sets: 3, defaultVal: '10 reps', xp: 15, isStatic: false },
-            { id: 'tue_push', name: 'Regular Push-ups', target: '3 × 12–15', eq: ['BW'], sets: 3, defaultVal: '12 reps', xp: 15, isStatic: false },
-            { id: 'tue_dips', name: 'Bench Dips', target: '3 × 10–15', eq: ['BW'], sets: 3, defaultVal: '12 reps', xp: 15, isStatic: false },
-            { id: 'tue_ohp', name: 'Dumbbell Overhead Press', target: '3 × 8–12', eq: ['DB'], sets: 3, defaultVal: '10 reps', xp: 15, isStatic: false },
-            { id: 'tue_hollow', name: 'Hollow Body Hold', target: '3 × 25–40s', eq: ['BW'], sets: 3, defaultVal: '30s', xp: 15, isStatic: true, isCore: true },
-            { id: 'tue_hkr', name: 'Hanging Knee Raises / L-Sit Tuck', target: '3 × 10–12', eq: ['BAR'], sets: 3, defaultVal: '10 reps', xp: 15, isStatic: false, isCore: true }
-          ]
-        },
-        {
-          dayIndex: 3, short: 'Wed', name: 'Wednesday – Legs & Core (Power & Stability)', badge: 'LEGS + CORE', type: 'regular', bonusXp: 150,
-          desc: 'Unilateral leg power paired with straight-arm core tension for L-Sit and Front Lever.',
-          exercises: [
-            { id: 'wed_bss', name: 'Dumbbell Bulgarian Split Squats', target: '3 × 8–10 / leg', eq: ['DB'], sets: 3, defaultVal: '8 reps', xp: 20, isStatic: false },
-            { id: 'wed_gob', name: 'Dumbbell Goblet Squats', target: '3 × 12–15', eq: ['DB'], sets: 3, defaultVal: '12 reps', xp: 15, isStatic: false },
-            { id: 'wed_rdl', name: 'Dumbbell Romanian Deadlifts', target: '3 × 10–12', eq: ['DB'], sets: 3, defaultVal: '10 reps', xp: 15, isStatic: false },
-            { id: 'wed_lsit', name: 'L-Sit Progression / Tuck L-Sit', target: '4 × 10–20s', eq: ['BW'], sets: 4, defaultVal: '12s', xp: 20, isStatic: true, isCore: true },
-            { id: 'wed_rkc', name: 'RKC Plank / DB Russian Twists', target: '3 × 30s / 20 reps', eq: ['DB', 'BW'], sets: 3, defaultVal: '30s', xp: 15, isStatic: true, isCore: true }
-          ]
-        },
-        {
-          dayIndex: 4, short: 'Thu', name: 'Thursday – Pull (Front Lever & Explosive Focus)', badge: 'PULL + CORE', type: 'regular', bonusXp: 170,
-          desc: 'Dedicated skill day targeting your two main goals: Strict Muscle-Up and Front Lever.',
-          exercises: [
-            { id: 'thu_exp', name: 'Explosive High Pull-ups (MU Prep)', target: '4 × 3–5', eq: ['BAR'], sets: 4, defaultVal: '4 reps', xp: 25, isStatic: false },
-            { id: 'thu_tfl', name: 'Tuck Front Lever Holds', target: '4 × 8–15s', eq: ['BAR'], sets: 4, defaultVal: '10s', xp: 25, isStatic: true },
-            { id: 'thu_chin', name: 'Chin-ups', target: '3 × 8–10', eq: ['BAR'], sets: 3, defaultVal: '8 reps', xp: 15, isStatic: false },
-            { id: 'thu_curl', name: 'Dumbbell Hammer Curls', target: '3 × 10–12', eq: ['DB'], sets: 3, defaultVal: '12 reps', xp: 15, isStatic: false },
-            { id: 'thu_dfneg', name: 'Dragon Flag Negatives', target: '3 × 4–6 reps', eq: ['BW'], sets: 3, defaultVal: '5 reps', xp: 20, isStatic: false, isCore: true },
-            { id: 'thu_hlr', name: 'Hanging Leg Raises', target: '3 × 8–12', eq: ['BAR'], sets: 3, defaultVal: '10 reps', xp: 15, isStatic: false, isCore: true }
-          ]
-        },
-        {
-          dayIndex: 5, short: 'Fri', name: 'Friday – Push (Strength & Control)', badge: 'PUSH + CORE', type: 'regular', bonusXp: 150,
-          desc: 'Heavy tempo pressing and forward lean conditioning for stronger shoulders and wrists.',
-          exercises: [
-            { id: 'fri_pike', name: 'Pike Push-ups', target: '3 × 6–10', eq: ['BW'], sets: 3, defaultVal: '8 reps', xp: 20, isStatic: false },
-            { id: 'fri_diam', name: 'Diamond Push-ups', target: '3 × 8–12', eq: ['BW'], sets: 3, defaultVal: '10 reps', xp: 15, isStatic: false },
-            { id: 'fri_dips', name: 'Bench Dips', target: '3 × 12–15', eq: ['BW'], sets: 3, defaultVal: '12 reps', xp: 15, isStatic: false },
-            { id: 'fri_fp', name: 'Dumbbell Floor/Bench Press', target: '3 × 10–12', eq: ['DB'], sets: 3, defaultVal: '10 reps', xp: 15, isStatic: false },
-            { id: 'fri_ppl', name: 'Plank / Pseudo-Planche Lean', target: '3 × 20–30s', eq: ['BW'], sets: 3, defaultVal: '25s', xp: 20, isStatic: true, isCore: true },
-            { id: 'fri_hollow', name: 'Hollow Body Hold', target: '3 × 25–40s', eq: ['BW'], sets: 3, defaultVal: '30s', xp: 15, isStatic: true, isCore: true }
-          ]
-        },
-        {
-          dayIndex: 6, short: 'Sat', name: 'Saturday – Active Recovery / Mobility', badge: 'RECOVERY + CORE', type: 'recovery', bonusXp: 100,
-          desc: 'Keep tendons happy and joints mobile while letting your CNS recharge for Sunday.',
-          exercises: [
-            { id: 'sat_str', name: 'Light Full-Body Stretching', target: '1 × 10 min', eq: ['BW'], sets: 1, defaultVal: '10 min', xp: 20, isStatic: false },
-            { id: 'sat_sh', name: 'Shoulder Dislocates / Band Pulls', target: '3 × 12', eq: ['BW'], sets: 3, defaultVal: '12 reps', xp: 15, isStatic: false },
-            { id: 'sat_wr', name: 'Wrist Mobility Flow', target: '2 × 60s', eq: ['BW'], sets: 2, defaultVal: '60s', xp: 15, isStatic: true },
-            { id: 'sat_cr', name: 'Light Core (Dead Bugs)', target: '2 × 12', eq: ['BW'], sets: 2, defaultVal: '12 reps', xp: 15, isStatic: false, isCore: true }
-          ]
-        },
-        {
-          dayIndex: 0, short: 'Sun', name: 'Sunday – Full Body Boss Workout', badge: 'BOSS RAID', type: 'boss', bonusXp: 250,
-          desc: 'Combine push, pull, legs, and a brutal core finisher in one high-reward Sunday boss session.',
-          exercises: [
-            { id: 'sun_pull', name: 'Pull-ups', target: '3 × 6–10', eq: ['BAR'], sets: 3, defaultVal: '8 reps', xp: 25, isStatic: false },
-            { id: 'sun_push', name: 'Regular Push-ups', target: '3 × 12–18', eq: ['BW'], sets: 3, defaultVal: '15 reps', xp: 20, isStatic: false },
-            { id: 'sun_leg', name: 'Dumbbell Lunges / Squats', target: '3 × 10–12', eq: ['DB'], sets: 3, defaultVal: '12 reps', xp: 25, isStatic: false },
-            { id: 'sun_dip', name: 'Bench Dips', target: '3 × 12–15', eq: ['BW'], sets: 3, defaultVal: '12 reps', xp: 20, isStatic: false },
-            { id: 'sun_flt', name: 'Front Lever Tucks', target: '3 × 8–12s', eq: ['BAR'], sets: 3, defaultVal: '10s', xp: 30, isStatic: true },
-            { id: 'sun_hollow', name: 'Hollow Body Hold (Finisher)', target: '3 × 30s', eq: ['BW'], sets: 3, defaultVal: '30s', xp: 20, isStatic: true, isCore: true },
-            { id: 'sun_lsit', name: 'Hanging Leg Raises / L-Sit Hold', target: '3 × 12–20s / 10 reps', eq: ['BAR', 'BW'], sets: 3, defaultVal: '15s', xp: 25, isStatic: true, isCore: true }
-          ]
-        }
+        { dayIndex: 1, short: 'MON', badge: 'PULL', name: 'Monday – Pull', desc: 'Vertical pulling & Muscle-Up prep + core.', bonusXp: 150, type: 'normal' },
+        { dayIndex: 2, short: 'TUE', badge: 'PUSH', name: 'Tuesday – Push', desc: 'Pressing strength & shoulder prep + core.', bonusXp: 150, type: 'normal' },
+        { dayIndex: 3, short: 'WED', badge: 'LEGS+CORE', name: 'Wednesday – Legs & Core', desc: 'Single-leg DB work & static core tension.', bonusXp: 150, type: 'normal' },
+        { dayIndex: 4, short: 'THU', badge: 'PULL II', name: 'Thursday – Pull Focus', desc: 'Explosive pull & Front Lever progressions.', bonusXp: 175, type: 'normal' },
+        { dayIndex: 5, short: 'FRI', badge: 'PUSH II', name: 'Friday – Push Focus', desc: 'Pike/diamond volume & lean stability.', bonusXp: 150, type: 'normal' },
+        { dayIndex: 6, short: 'SAT', badge: 'RECOVERY', name: 'Saturday – Active Recovery', desc: 'Mobility, wrists & light core flush.', bonusXp: 80, type: 'normal' },
+        { dayIndex: 0, short: 'SUN', badge: 'BOSS RAID', name: 'Sunday – Full Body Boss', desc: 'Weekly test combining push, pull, legs & skills.', bonusXp: 250, type: 'boss' }
       ];
 
-      // Skill Tree Definition
       const DEFAULT_SKILL_PATHS = [
         {
-          id: 'pull',
-          title: 'Pull Path → Muscle-Up',
-          icon: '💪',
+          id: 'mu', name: 'Muscle-Up Path',
           nodes: [
-            { id: 'sk_chin', name: 'Chin-Up', criteria: '8+ strict full-ROM reps', xp: 100, status: 'unlocked', pr: '8 reps', isBoss: false, unit: 'reps' },
-            { id: 'sk_pull', name: 'Pull-Up', criteria: '8+ strict overhand reps', xp: 120, status: 'unlocked', pr: '8 reps', isBoss: false, unit: 'reps' },
-            { id: 'sk_ctb', name: 'Chest-to-Bar Pull-Up', criteria: '5+ reps touching lower chest', xp: 180, status: 'unlocked', pr: '5 reps', isBoss: false, unit: 'reps' },
-            { id: 'sk_exp_pull', name: 'Explosive High Pull-Up', criteria: 'Pull bar to stomach / hips', xp: 250, status: 'locked', pr: '—', isBoss: false, unit: 'reps' },
-            { id: 'sk_neg_mu', name: 'Negative Muscle-Up', criteria: '3 × 5s slow controlled descent', xp: 320, status: 'locked', pr: '—', isBoss: false, unit: 's' },
-            { id: 'sk_mu_boss', name: 'BOSS: Strict Muscle-Up', criteria: '1+ clean transition with no chicken wing', xp: 600, status: 'locked', pr: '—', isBoss: true, unit: 'reps' }
+            { id: 'mu1', name: 'Pull-ups (3×8)', status: 'mastered' },
+            { id: 'mu2', name: 'Chest-to-Bar (3×6)', status: 'active' },
+            { id: 'mu3', name: 'Explosive High Pull', status: 'locked' },
+            { id: 'mu4', name: 'Negative Muscle-Up', status: 'locked' },
+            { id: 'mu5', name: 'Strict Bar Muscle-Up', status: 'locked' }
           ]
         },
         {
-          id: 'fl',
-          title: 'Front Lever Path',
-          icon: '🦅',
+          id: 'fl', name: 'Front Lever Path',
           nodes: [
-            { id: 'sk_scap', name: 'Active Hang / Scapula Pull', criteria: '30s hold + 10 scapular pulls', xp: 80, status: 'unlocked', pr: '30s', isBoss: false, unit: 's' },
-            { id: 'sk_hollow', name: 'Hollow Body Hold', criteria: '40s strict lower-back flat', xp: 100, status: 'unlocked', pr: '30s', isBoss: false, unit: 's' },
-            { id: 'sk_tuck_fl', name: 'Tuck Front Lever', criteria: '15s hold with flat back', xp: 220, status: 'locked', pr: '—', isBoss: false, unit: 's' },
-            { id: 'sk_adv_tuck', name: 'Advanced Tuck Front Lever', criteria: '12s hold with hips extended', xp: 320, status: 'locked', pr: '—', isBoss: false, unit: 's' },
-            { id: 'sk_straddle_fl', name: 'Straddle Front Lever', criteria: '8s clean horizontal hold', xp: 450, status: 'locked', pr: '—', isBoss: false, unit: 's' },
-            { id: 'sk_fl_boss', name: 'BOSS: Full Front Lever', criteria: '5s+ straight-body horizontal hold', xp: 750, status: 'locked', pr: '—', isBoss: true, unit: 's' }
+            { id: 'fl1', name: 'Hollow Body (45s)', status: 'mastered' },
+            { id: 'fl2', name: 'Active Scapula Hang (30s)', status: 'active' },
+            { id: 'fl3', name: 'Tuck Front Lever (15s)', status: 'locked' },
+            { id: 'fl4', name: 'Adv. Tuck FL (12s)', status: 'locked' },
+            { id: 'fl5', name: 'Straddle / Full FL', status: 'locked' }
           ]
         },
         {
-          id: 'push',
-          title: 'Push Path',
-          icon: '🔥',
+          id: 'core', name: 'Core & L-Sit Path',
           nodes: [
-            { id: 'sk_push', name: 'Regular Push-Up', criteria: '15+ strict chest-to-floor reps', xp: 80, status: 'unlocked', pr: '15 reps', isBoss: false, unit: 'reps' },
-            { id: 'sk_diam', name: 'Diamond Push-Up', criteria: '12+ controlled reps', xp: 100, status: 'unlocked', pr: '10 reps', isBoss: false, unit: 'reps' },
-            { id: 'sk_dips', name: 'Bench Dips', criteria: '15+ full-depth reps', xp: 100, status: 'unlocked', pr: '12 reps', isBoss: false, unit: 'reps' },
-            { id: 'sk_pike', name: 'Pike Push-Up', criteria: '10+ strict reps', xp: 140, status: 'unlocked', pr: '8 reps', isBoss: false, unit: 'reps' },
-            { id: 'sk_elev_pike', name: 'Elevated Pike Push-Up', criteria: '8+ reps feet on bench', xp: 240, status: 'locked', pr: '—', isBoss: false, unit: 'reps' },
-            { id: 'sk_hspu', name: 'Handstand Push-Up', criteria: '3+ strict wall HSPU reps', xp: 500, status: 'locked', pr: '—', isBoss: true, unit: 'reps' }
-          ]
-        },
-        {
-          id: 'corelegs',
-          title: 'Core & Legs Path',
-          icon: '⚡',
-          nodes: [
-            { id: 'sk_lsit', name: 'L-Sit Hold', criteria: '15s+ straight legs, locked arms', xp: 150, status: 'unlocked', pr: '12s', isBoss: false, unit: 's' },
-            { id: 'sk_legs', name: 'Intermediate Leg Mastery', criteria: 'DB Bulgarian Split Squat / Goblet Squat', xp: 150, status: 'unlocked', pr: '10 reps', isBoss: false, unit: 'reps' },
-            { id: 'sk_vsit', name: 'V-Sit / Pistol Squat', criteria: '10s V-Sit or 5 Pistol Squats/leg', xp: 350, status: 'locked', pr: '—', isBoss: false, unit: 'reps' }
+            { id: 'c1', name: 'Hanging Knee Raise', status: 'mastered' },
+            { id: 'c2', name: 'Tuck L-Sit (20s)', status: 'active' },
+            { id: 'c3', name: 'Full L-Sit (15s)', status: 'locked' },
+            { id: 'c4', name: 'Dragon Flag Negative', status: 'locked' }
           ]
         }
       ];
+
+      const EXERCISE_LIBRARY = [
+        { id: 'lib_scap', name: 'Dead Hangs / Active Scapula Pulls', target: '3 × 20–30s', eq: ['BAR'], tags: ['PULL'], sets: 3, defaultVal: '25s', xp: 10, diff: 'beginner', cat: 'static', isStatic: true, isCore: false },
+        { id: 'lib_push', name: 'Regular Push-ups', target: '3 × 10–15', eq: ['BW'], tags: ['PUSH'], sets: 3, defaultVal: '12 reps', xp: 10, diff: 'beginner', cat: 'dynamic', isStatic: false, isCore: false },
+        { id: 'lib_chin', name: 'Chin-ups', target: '3 × 6–10', eq: ['BAR'], tags: ['PULL'], sets: 3, defaultVal: '8 reps', xp: 10, diff: 'beginner', cat: 'dynamic', isStatic: false, isCore: false },
+        { id: 'lib_dbrow', name: 'Dumbbell Rows', target: '3 × 10–12 / arm', eq: ['DB'], tags: ['PULL'], sets: 3, defaultVal: '12 reps', xp: 10, diff: 'beginner', cat: 'dynamic', isStatic: false, isCore: false },
+        { id: 'lib_dips', name: 'Bench Dips', target: '3 × 10–15', eq: ['BW'], tags: ['PUSH'], sets: 3, defaultVal: '12 reps', xp: 10, diff: 'beginner', cat: 'dynamic', isStatic: false, isCore: false },
+        { id: 'lib_gob', name: 'Dumbbell Goblet Squats', target: '3 × 12–15', eq: ['DB'], tags: ['LEG'], sets: 3, defaultVal: '12 reps', xp: 10, diff: 'beginner', cat: 'dynamic', isStatic: false, isCore: false },
+        { id: 'lib_hollow', name: 'Hollow Body Hold', target: '3 × 25–40s', eq: ['BW'], tags: ['CORE'], sets: 3, defaultVal: '30s', xp: 10, diff: 'beginner', cat: 'static', isStatic: true, isCore: true },
+        { id: 'lib_deadbug', name: 'Light Core (Dead Bugs)', target: '2 × 12', eq: ['BW'], tags: ['CORE'], sets: 2, defaultVal: '12 reps', xp: 10, diff: 'beginner', cat: 'core', isStatic: false, isCore: true },
+        { id: 'lib_stretch', name: 'Light Full-Body Stretching', target: '1 × 10 min', eq: ['BW'], tags: ['PUSH', 'PULL', 'LEG', 'CORE'], sets: 1, defaultVal: '10 min', xp: 10, diff: 'beginner', cat: 'mobility', isStatic: false, isCore: false },
+        { id: 'lib_wrist', name: 'Wrist Mobility Flow', target: '2 × 60s', eq: ['BW'], tags: ['PUSH'], sets: 2, defaultVal: '60s', xp: 10, diff: 'beginner', cat: 'mobility', isStatic: true, isCore: false },
+        { id: 'lib_pull', name: 'Regular Pull-ups', target: '3 × 6–10', eq: ['BAR'], tags: ['PULL'], sets: 3, defaultVal: '8 reps', xp: 15, diff: 'intermediate', cat: 'dynamic', isStatic: false, isCore: false },
+        { id: 'lib_ctb', name: 'Chest-to-Bar Pull-ups', target: '3 × 5–8', eq: ['BAR'], tags: ['PULL'], sets: 3, defaultVal: '6 reps', xp: 20, diff: 'intermediate', cat: 'explosive', isStatic: false, isCore: false },
+        { id: 'lib_pike', name: 'Pike Push-ups', target: '3 × 6–10', eq: ['BW'], tags: ['PUSH'], sets: 3, defaultVal: '8 reps', xp: 20, diff: 'intermediate', cat: 'dynamic', isStatic: false, isCore: false },
+        { id: 'lib_diam', name: 'Diamond Push-ups', target: '3 × 8–12', eq: ['BW'], tags: ['PUSH'], sets: 3, defaultVal: '10 reps', xp: 15, diff: 'intermediate', cat: 'dynamic', isStatic: false, isCore: false },
+        { id: 'lib_ohp', name: 'Dumbbell Overhead Press', target: '3 × 8–12', eq: ['DB'], tags: ['PUSH'], sets: 3, defaultVal: '10 reps', xp: 15, diff: 'intermediate', cat: 'dynamic', isStatic: false, isCore: false },
+        { id: 'lib_bss', name: 'Dumbbell Bulgarian Split Squats', target: '3 × 8–10 / leg', eq: ['DB'], tags: ['LEG'], sets: 3, defaultVal: '8 reps', xp: 20, diff: 'intermediate', cat: 'dynamic', isStatic: false, isCore: false },
+        { id: 'lib_rdl', name: 'Dumbbell Romanian Deadlifts', target: '3 × 10–12', eq: ['DB'], tags: ['LEG'], sets: 3, defaultVal: '10 reps', xp: 15, diff: 'intermediate', cat: 'dynamic', isStatic: false, isCore: false },
+        { id: 'lib_hlr', name: 'Hanging Leg Raises', target: '3 × 8–12', eq: ['BAR'], tags: ['CORE', 'PULL'], sets: 3, defaultVal: '10 reps', xp: 15, diff: 'intermediate', cat: 'core', isStatic: false, isCore: true },
+        { id: 'lib_lsit', name: 'L-Sit Progression / Tuck L-Sit', target: '4 × 10–20s', eq: ['BW'], tags: ['CORE', 'PUSH'], sets: 4, defaultVal: '12s', xp: 20, diff: 'intermediate', cat: 'static', isStatic: true, isCore: true },
+        { id: 'lib_ppl', name: 'Pseudo-Planche Lean', target: '3 × 20–30s', eq: ['BW'], tags: ['PUSH', 'CORE'], sets: 3, defaultVal: '25s', xp: 20, diff: 'intermediate', cat: 'static', isStatic: true, isCore: true },
+        { id: 'lib_rkc', name: 'RKC Plank / DB Russian Twists', target: '3 × 30s', eq: ['DB', 'BW'], tags: ['CORE'], sets: 3, defaultVal: '30s', xp: 15, diff: 'intermediate', cat: 'static', isStatic: true, isCore: true },
+        { id: 'lib_exp_pull', name: 'Explosive High Pull-ups (MU Prep)', target: '4 × 3–5', eq: ['BAR'], tags: ['PULL'], sets: 4, defaultVal: '4 reps', xp: 25, diff: 'advanced', cat: 'explosive', isStatic: false, isCore: false },
+        { id: 'lib_neg_mu', name: 'Negative Muscle-Up', target: '3 × 3–5s', eq: ['BAR'], tags: ['PUSH', 'PULL'], sets: 3, defaultVal: '5s', xp: 30, diff: 'advanced', cat: 'explosive', isStatic: true, isCore: false },
+        { id: 'lib_tfl', name: 'Tuck Front Lever Holds', target: '4 × 8–15s', eq: ['BAR'], tags: ['PULL', 'CORE'], sets: 4, defaultVal: '10s', xp: 25, diff: 'advanced', cat: 'static', isStatic: true, isCore: true },
+        { id: 'lib_adv_fl', name: 'Advanced Tuck Front Lever', target: '3 × 8–12s', eq: ['BAR'], tags: ['PULL', 'CORE'], sets: 3, defaultVal: '8s', xp: 30, diff: 'advanced', cat: 'static', isStatic: true, isCore: true },
+        { id: 'lib_dfneg', name: 'Dragon Flag Negatives', target: '3 × 4–6 reps', eq: ['BW'], tags: ['CORE'], sets: 3, defaultVal: '5 reps', xp: 25, diff: 'advanced', cat: 'core', isStatic: false, isCore: true },
+        { id: 'lib_elev_pike', name: 'Elevated Pike Push-ups', target: '3 × 6–8', eq: ['BW'], tags: ['PUSH'], sets: 3, defaultVal: '6 reps', xp: 25, diff: 'advanced', cat: 'dynamic', isStatic: false, isCore: false }
+      ];
+
+      function renderTags(tags) {
+        return (tags || []).map(t => `<span class="tag tag-${t.toLowerCase()}">${t}</span>`).join('');
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
 
       function defaultState() {
         return {
@@ -1933,182 +933,148 @@
           streak: 0,
           lastWorkoutDate: null,
           totalWorkouts: 0,
-          soundEnabled: true,
+          bundle: null,
+          customMenus: {},
+          exerciseRecords: {},
           selectedDay: new Date().getDay(),
-          dailyProgress: {}, // key: YYYY-MM-DD_dayIndex => { sets: { exId_setIdx: { done, val } }, questCompleted: bool }
+          dailyProgress: {},
           skillPaths: JSON.parse(JSON.stringify(DEFAULT_SKILL_PATHS)),
           history: []
         };
       }
 
       let state = loadState();
-
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return defaultState();
-          const parsed = JSON.parse(raw);
-          return { ...defaultState(), ...parsed };
+          return Object.assign(defaultState(), JSON.parse(raw));
         } catch (e) {
           return defaultState();
         }
       }
-
       function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {}
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       }
 
-      // Leveling math
-      function getLevelInfo(xp) {
-        let level = 1;
-        let needed = 250;
-        let remaining = xp;
-        while (remaining >= needed) {
-          remaining -= needed;
-          level++;
-          needed = Math.round(250 * Math.pow(1.25, level - 1));
-        }
-        return { level, current: remaining, needed, pct: Math.min(100, (remaining / needed) * 100) };
-      }
-
-      function getTodayKey(dayIdx) {
-        const d = new Date();
-        const iso = d.toISOString().slice(0, 10);
-        return `${iso}_d${dayIdx}`;
-      }
-
-      function getDayBucket(dayIdx) {
-        const key = getTodayKey(dayIdx);
-        if (!state.dailyProgress[key]) {
-          state.dailyProgress[key] = { sets: {}, questCompleted: false };
-        }
+      function todayKey() { return new Date().toISOString().slice(0, 10); }
+      function getDayBucket(dayIndex) {
+        const key = `${todayKey()}_${dayIndex}`;
+        if (!state.dailyProgress[key]) state.dailyProgress[key] = { sets: {}, questCompleted: false };
         return state.dailyProgress[key];
       }
 
-      // Web Audio API Synthesizer
-      let audioCtx = null;
-      function ensureAudio() {
-        if (!state.soundEnabled) return null;
-        if (!audioCtx) {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          if (Ctx) audioCtx = new Ctx();
-        }
-        if (audioCtx && audioCtx.state === 'suspended') {
-          audioCtx.resume().catch(() => {});
-        }
-        return audioCtx;
-      }
-
-      function playTone(freq = 520, duration = 0.12, type = 'sine', gainVal = 0.12, delay = 0) {
-        const ctx = ensureAudio();
-        if (!ctx) return;
-        const t = ctx.currentTime + delay;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, t);
-        gain.gain.setValueAtTime(gainVal, t);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(t);
-        osc.stop(t + duration);
-      }
-
-      function playSetChime() {
-        playTone(587.33, 0.12, 'triangle', 0.12, 0);
-        playTone(880, 0.18, 'triangle', 0.12, 0.08);
-      }
-
-      function playLevelUpChime() {
-        playTone(523.25, 0.14, 'triangle', 0.15, 0);
-        playTone(659.25, 0.14, 'triangle', 0.15, 0.1);
-        playTone(783.99, 0.16, 'triangle', 0.15, 0.2);
-        playTone(1046.5, 0.35, 'triangle', 0.16, 0.32);
-      }
-
-      function playBeep(high = false) {
-        playTone(high ? 920 : 480, high ? 0.25 : 0.1, 'sine', 0.14, 0);
-        if (navigator.vibrate) {
-          navigator.vibrate(high ? [120, 60, 120] : 50);
-        }
-      }
-
-      function showToast(msg, variant = '') {
-        const wrap = document.getElementById('toastWrap');
-        const el = document.createElement('div');
-        el.className = `toast ${variant}`;
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
         el.textContent = msg;
-        wrap.appendChild(el);
-        setTimeout(() => {
-          el.style.opacity = '0';
-          el.style.transition = 'opacity 0.25s ease';
-          setTimeout(() => el.remove(), 260);
-        }, 2200);
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
       }
 
-      function addXp(amount, label = '') {
-        const before = getLevelInfo(state.xp).level;
-        state.xp = Math.max(0, state.xp + amount);
-        const after = getLevelInfo(state.xp).level;
-        saveState();
+      function playBeep(freq = 660, dur = 0.09) {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.frequency.value = freq;
+          gain.gain.value = 0.08;
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + dur);
+        } catch (e) {}
+      }
+
+      function addXp(amount, label) {
+        state.xp = Math.max(0, (state.xp || 0) + amount);
         renderHUD();
-        if (after > before) {
-          playLevelUpChime();
-          showToast(`🎉 LEVEL UP! You are now Level ${after}!`, 'amber');
-        } else if (label) {
-          showToast(`${label} (+${amount} XP)`, 'emerald');
-        }
+        if (label && amount > 0) showToast(`+${amount} XP • ${label}`);
       }
 
-      // Render HUD
       function renderHUD() {
-        const info = getLevelInfo(state.xp);
-        document.getElementById('hudLevel').textContent = info.level;
-        const rankIdx = Math.min(RANKS.length - 1, Math.floor((info.level - 1) / 2));
-        document.getElementById('hudRank').textContent = RANKS[rankIdx];
-        document.getElementById('hudTotalXp').textContent = `${state.xp.toLocaleString()} Total XP`;
-        document.getElementById('hudStreak').textContent = state.streak;
-        document.getElementById('hudWorkouts').textContent = state.totalWorkouts;
-        document.getElementById('hudXpFill').style.width = `${info.pct}%`;
-        document.getElementById('hudXpLabel').textContent = `${info.current} / ${info.needed} XP`;
+        const level = Math.floor(state.xp / 200) + 1;
+        const cur = state.xp % 200;
+        document.getElementById('hudLevel').textContent = `LVL ${level}`;
+        document.getElementById('hudXpText').textContent = `${cur} / 200 XP`;
+        document.getElementById('hudXpFill').style.width = `${(cur / 200) * 100}%`;
+        document.getElementById('hudStreak').textContent = `🔥 ${state.streak || 0}d`;
       }
 
-      // Render Quests
-      function renderQuests() {
+      function getBundleDayIds(bundle, dayIndex) {
+        if (bundle === 'beginner') {
+          return ({ 1: ['lib_chin','lib_dbrow','lib_scap','lib_hollow'], 2: ['lib_push','lib_dips','lib_hollow','lib_deadbug'], 3: ['lib_gob','lib_rdl','lib_hollow','lib_deadbug'], 4: ['lib_chin','lib_scap','lib_dbrow','lib_hollow'], 5: ['lib_push','lib_dips','lib_hollow','lib_deadbug'], 6: ['lib_stretch','lib_wrist','lib_deadbug'], 0: ['lib_chin','lib_push','lib_gob','lib_dips','lib_hollow'] })[dayIndex] || ['lib_push'];
+        }
+        if (bundle === 'advanced') {
+          return ({ 1: ['lib_exp_pull','lib_ctb','lib_tfl','lib_hlr','lib_dfneg'], 2: ['lib_elev_pike','lib_diam','lib_ppl','lib_lsit'], 3: ['lib_bss','lib_rdl','lib_lsit','lib_dfneg'], 4: ['lib_neg_mu','lib_exp_pull','lib_adv_fl','lib_dfneg'], 5: ['lib_elev_pike','lib_diam','lib_ppl','lib_hollow'], 6: ['lib_stretch','lib_wrist','lib_deadbug'], 0: ['lib_neg_mu','lib_elev_pike','lib_bss','lib_adv_fl','lib_lsit'] })[dayIndex] || ['lib_exp_pull'];
+        }
+        return ({ 1: ['lib_ctb','lib_pull','lib_chin','lib_dbrow','lib_scap','lib_hlr','lib_hollow'], 2: ['lib_pike','lib_diam','lib_push','lib_dips','lib_ohp','lib_hollow','lib_hlr'], 3: ['lib_bss','lib_gob','lib_rdl','lib_lsit','lib_rkc'], 4: ['lib_exp_pull','lib_tfl','lib_chin','lib_dfneg','lib_hlr'], 5: ['lib_pike','lib_diam','lib_dips','lib_ppl','lib_hollow'], 6: ['lib_stretch','lib_wrist','lib_deadbug'], 0: ['lib_pull','lib_push','lib_gob','lib_dips','lib_tfl','lib_hollow','lib_lsit'] })[dayIndex] || ['lib_pull'];
+      }
+
+      function getExercisesForDay(dayIndex) {
+        const customIds = state.customMenus && state.customMenus[dayIndex];
+        const ids = Array.isArray(customIds) ? customIds : getBundleDayIds(state.bundle || 'intermediate', dayIndex);
+        return ids.map(id => EXERCISE_LIBRARY.find(e => e.id === id)).filter(Boolean);
+      }
+
+      function getBalanceRecommendation(exercises) {
+        const c = { dynamic: 0, explosive: 0, static: 0, core: 0 };
+        exercises.forEach(e => {
+          if (e.cat === 'explosive') c.explosive++;
+          else if (e.cat === 'static') c.static++;
+          else if (e.cat === 'dynamic') c.dynamic++;
+          if (e.isCore) c.core++;
+        });
+        const parts = [];
+        if (c.explosive) parts.push(`${c.explosive} Explosive`);
+        if (c.dynamic) parts.push(`${c.dynamic} Dynamic`);
+        if (c.static) parts.push(`${c.static} Static`);
+        if (c.core) parts.push(`${c.core} Core`);
+        const summary = parts.length ? parts.join(' + ') : 'Empty';
+        if (!exercises.length) return { warn: true, text: 'Menu is empty. Tap Edit Menu to add exercises.' };
+        if (c.static === 0) return { warn: true, text: `Mix: ${summary} • Tip: Add 1 static hold for tendon tension.` };
+        if (c.core === 0) return { warn: true, text: `Mix: ${summary} • Tip: Add 1 core exercise for stability.` };
+        return { warn: false, text: `Balanced Menu: ${summary}` };
+      }
+
+      function renderDayStrip() {
         const strip = document.getElementById('dayStrip');
         strip.innerHTML = '';
-        const realToday = new Date().getDay();
-
-        WEEK_PLAN.forEach(plan => {
+        const todayIdx = new Date().getDay();
+        WEEK_PLAN.forEach(p => {
+          const b = getDayBucket(p.dayIndex);
           const btn = document.createElement('button');
-          const bucket = getDayBucket(plan.dayIndex);
           btn.className = 'day-pill';
-          if (plan.dayIndex === realToday) btn.classList.add('today');
-          if (plan.dayIndex === state.selectedDay) btn.classList.add('active');
-          if (plan.type === 'boss') btn.classList.add('boss-day');
-          if (bucket.questCompleted) btn.classList.add('done');
-          btn.innerHTML = `<span>${plan.short}</span><span class="dot"></span>`;
+          if (p.dayIndex === todayIdx) btn.classList.add('today');
+          if (p.dayIndex === state.selectedDay) btn.classList.add('active');
+          if (b.questCompleted) btn.classList.add('done');
+          if (p.type === 'boss') btn.classList.add('boss-day');
+          btn.textContent = p.short;
           btn.addEventListener('click', () => {
-            state.selectedDay = plan.dayIndex;
+            state.selectedDay = p.dayIndex;
             saveState();
             renderQuests();
           });
           strip.appendChild(btn);
         });
+        const active = strip.querySelector('.day-pill.active');
+        if (active) active.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
 
-        const activeDayBtn = strip.querySelector('.day-pill.active');
-        if (activeDayBtn) {
-          activeDayBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-        }
-
+      function renderQuests() {
+        renderDayStrip();
         const activePlan = WEEK_PLAN.find(p => p.dayIndex === state.selectedDay) || WEEK_PLAN[0];
         const bucket = getDayBucket(activePlan.dayIndex);
+        const dayExercises = getExercisesForDay(activePlan.dayIndex);
 
-        const bannerCard = document.getElementById('questBannerCard');
-        bannerCard.classList.toggle('boss', activePlan.type === 'boss');
+        document.getElementById('activeBundleLabel').textContent = (state.bundle || 'intermediate').toUpperCase();
+        const rec = getBalanceRecommendation(dayExercises);
+        const recBanner = document.getElementById('questRecBanner');
+        recBanner.className = `rec-banner ${rec.warn ? 'warn' : ''}`;
+        recBanner.textContent = rec.text;
+
+        document.getElementById('questBannerCard').classList.toggle('boss', activePlan.type === 'boss');
         document.getElementById('questBadge').textContent = activePlan.badge;
         document.getElementById('questTitle').textContent = activePlan.name;
         document.getElementById('questDesc').textContent = activePlan.desc;
@@ -2116,59 +1082,57 @@
 
         const list = document.getElementById('exerciseList');
         list.innerHTML = '';
-
-        activePlan.exercises.forEach(ex => {
+        dayExercises.forEach(ex => {
           const card = document.createElement('div');
           card.className = 'card';
-          const eqTags = ex.eq.map(e => `<span class="tag">${e}</span>`).join(' ');
-          const coreTag = ex.isCore ? `<span class="tag" style="color:var(--amber);border-color:var(--amber-dark);">CORE</span>` : '';
-
+          const diffClass = ex.diff === 'advanced' ? 'diff-advanced' : ex.diff === 'beginner' ? 'diff-beginner' : 'diff-intermediate';
           card.innerHTML = `
             <div class="ex-header">
               <div>
-                <div style="font-family:var(--font-sans); font-size:17px; font-weight:900; text-transform:uppercase;">${escapeHtml(ex.name)}</div>
+                <div style="font-size:16px; font-weight:900; text-transform:uppercase;">${escapeHtml(ex.name)}</div>
                 <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:4px;">
                   <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);">${escapeHtml(ex.target)} • +${ex.xp} XP/set</span>
-                  ${eqTags} ${coreTag}
+                  <span class="diff-badge ${diffClass}">${ex.diff}</span>
+                  ${renderTags(ex.tags)}
+                  ${ex.eq.map(e => `<span class="tag">${e}</span>`).join('')}
                 </div>
               </div>
               <div class="ex-quick-btns">
-                ${ex.isStatic ? `<button class="icon-chip-btn" data-action="hold">Hold</button>` : ''}
-                <button class="icon-chip-btn" data-action="rest">Rest</button>
+                ${ex.isStatic ? `<button class="icon-chip-btn" data-go="timers">Hold</button>` : ''}
+                <button class="icon-chip-btn" data-go="timers">Rest</button>
               </div>
             </div>
             <div class="sets-list" style="display:flex; flex-direction:column; gap:6px;"></div>
           `;
-
-          card.querySelectorAll('.icon-chip-btn').forEach(b => {
-            b.addEventListener('click', () => {
-              switchTab('timers', b.dataset.action === 'hold' ? 'hold' : 'rest');
-            });
-          });
-
+          card.querySelectorAll('[data-go="timers"]').forEach(b => b.addEventListener('click', () => switchTab('timers')));
           const setsList = card.querySelector('.sets-list');
           for (let i = 0; i < ex.sets; i++) {
-            const setKey = `${ex.id}_s${i}`;
+            const setKey = `${ex.id}_${i}`;
             const saved = bucket.sets[setKey] || { done: false, val: ex.defaultVal };
-            const row = document.createElement('div');
-            row.style.cssText = 'display:flex; align-items:center; gap:8px; background:var(--bg-input); border:1.5px solid var(--border); padding:8px 10px; border-radius:var(--radius-sm);';
+            const row = document.createElement('label');
+            row.className = 'set-row';
             row.innerHTML = `
-              <input type="checkbox" ${saved.done ? 'checked' : ''} style="width:20px; height:20px; accent-color:var(--amber); cursor:pointer;" />
-              <span style="font-family:var(--font-mono); font-size:12px; font-weight:800; color:var(--text-muted); min-width:48px;">SET ${i + 1}</span>
-              <input type="text" class="text-input" value="${escapeHtml(saved.val)}" style="padding:6px 8px; font-size:13px;" />
+              <input type="checkbox" ${saved.done ? 'checked' : ''} />
+              <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted); min-width:42px;">SET ${i + 1}</span>
+              <input type="text" value="${escapeHtml(saved.val)}" />
             `;
             const cb = row.querySelector('input[type="checkbox"]');
             const inp = row.querySelector('input[type="text"]');
-
             cb.addEventListener('change', () => {
               bucket.sets[setKey] = { done: cb.checked, val: inp.value };
-              saveState();
               if (cb.checked) {
-                playSetChime();
+                state.exerciseRecords[ex.name] = {
+                  val: inp.value.trim() || ex.defaultVal,
+                  date: new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }),
+                  diff: ex.diff
+                };
+                playBeep(760, 0.08);
                 addXp(ex.xp, `Set ${i + 1} logged`);
+                renderRecords();
               } else {
                 addXp(-ex.xp);
               }
+              saveState();
             });
             inp.addEventListener('change', () => {
               bucket.sets[setKey] = { done: cb.checked, val: inp.value };
@@ -2176,913 +1140,364 @@
             });
             setsList.appendChild(row);
           }
-
           list.appendChild(card);
         });
 
-        const completeBtn = document.getElementById('btnCompleteQuest');
-        const statusNote = document.getElementById('questStatusNote');
-        if (bucket.questCompleted) {
-          completeBtn.disabled = true;
-          completeBtn.textContent = '✓ Daily Quest Completed';
-          statusNote.textContent = 'Great work! Come back tomorrow or pick another day.';
-        } else {
-          completeBtn.disabled = false;
-          completeBtn.textContent = `✅ Complete Daily Quest (+${activePlan.bonusXp} XP Bonus)`;
-          statusNote.textContent = 'Check off your sets above, then claim your quest bonus.';
-        }
+        const btnDone = document.getElementById('btnCompleteQuest');
+        btnDone.textContent = bucket.questCompleted ? '✓ Quest Completed' : `Complete Daily Quest (+${activePlan.bonusXp} XP)`;
+        btnDone.disabled = !!bucket.questCompleted;
+        btnDone.style.opacity = bucket.questCompleted ? '0.6' : '1';
       }
 
       document.getElementById('btnCompleteQuest').addEventListener('click', () => {
         const activePlan = WEEK_PLAN.find(p => p.dayIndex === state.selectedDay) || WEEK_PLAN[0];
         const bucket = getDayBucket(activePlan.dayIndex);
         if (bucket.questCompleted) return;
-
         bucket.questCompleted = true;
-        state.totalWorkouts += 1;
-
-        const todayIso = new Date().toISOString().slice(0, 10);
-        if (state.lastWorkoutDate !== todayIso) {
-          const y = new Date();
-          y.setDate(y.getDate() - 1);
-          const yIso = y.toISOString().slice(0, 10);
-          state.streak = (state.lastWorkoutDate === yIso) ? state.streak + 1 : 1;
-          state.lastWorkoutDate = todayIso;
+        const today = todayKey();
+        if (state.lastWorkoutDate !== today) {
+          state.streak = (state.streak || 0) + 1;
+          state.lastWorkoutDate = today;
         }
-
-        const setsDone = Object.values(bucket.sets).filter(s => s.done).length;
-        state.history.unshift({
-          date: new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }),
-          title: activePlan.name,
-          setsDone,
-          xp: activePlan.bonusXp
-        });
-        if (state.history.length > 50) state.history.pop();
-
-        playLevelUpChime();
-        addXp(activePlan.bonusXp, 'Quest Completed');
+        state.totalWorkouts = (state.totalWorkouts || 0) + 1;
+        state.history.unshift({ name: activePlan.name, date: new Date().toLocaleDateString(), xp: activePlan.bonusXp });
+        addXp(activePlan.bonusXp, 'Quest Complete!');
+        playBeep(880, 0.16);
+        saveState();
         renderQuests();
         renderHistory();
       });
 
       document.getElementById('btnResetDay').addEventListener('click', () => {
-        const key = getTodayKey(state.selectedDay);
-        delete state.dailyProgress[key];
+        const key = `${todayKey()}_${state.selectedDay}`;
+        state.dailyProgress[key] = { sets: {}, questCompleted: false };
         saveState();
         renderQuests();
-        showToast('Day checkboxes cleared', 'cyan');
+        showToast('Day checkboxes reset');
       });
 
-      // Skill Tree
-      let activeSkillRef = null;
       function renderSkillTree() {
         const container = document.getElementById('skillTreeContainer');
         container.innerHTML = '';
-
-        state.skillPaths.forEach(path => {
-          const card = document.createElement('div');
-          card.className = 'card skill-path-card';
-          const masteredCount = path.nodes.filter(n => n.status === 'unlocked').length;
-
-          card.innerHTML = `
-            <div class="path-header">
-              <div class="path-title"><span>${path.icon}</span><span>${path.title}</span></div>
-              <span class="tag">${masteredCount} / ${path.nodes.length}</span>
-            </div>
-            <div class="skill-chain"></div>
-          `;
-
-          const chain = card.querySelector('.skill-chain');
-          path.nodes.forEach((node, idx) => {
-            const statusClass = node.status === 'unlocked' ? 'unlocked' : node.status === 'progress' ? 'progress' : 'locked';
-            const wrap = document.createElement('div');
-            wrap.className = `skill-node-wrap ${statusClass} ${node.isBoss ? 'boss-wrap' : ''}`;
-
-            if (idx > 0) {
-              const conn = document.createElement('div');
-              const prevUnlocked = path.nodes[idx - 1].status === 'unlocked';
-              conn.className = `skill-connector ${prevUnlocked ? 'lit' : ''}`;
-              wrap.appendChild(conn);
-            }
-
-            const dot = document.createElement('div');
-            dot.className = 'skill-node-dot';
-            wrap.appendChild(dot);
-
-            const btn = document.createElement('button');
-            btn.className = `skill-node ${statusClass} ${node.isBoss ? 'boss-node' : ''}`;
-
-            const statusText = node.status === 'unlocked' ? 'MASTERED' : node.status === 'progress' ? 'ACTIVE' : 'LOCKED';
-
-            btn.innerHTML = `
-              <div class="node-body">
-                <div class="node-name">${node.isBoss ? '★ ' : ''}${node.name}</div>
-                <div class="node-sub">${node.criteria}</div>
-              </div>
+        state.skillPaths.forEach(branch => {
+          const wrap = document.createElement('div');
+          wrap.className = 'skill-branch';
+          wrap.innerHTML = `<h3 class="skill-branch-title">${escapeHtml(branch.name)}</h3><div class="skill-timeline"></div>`;
+          const tl = wrap.querySelector('.skill-timeline');
+          branch.nodes.forEach(node => {
+            const el = document.createElement('div');
+            el.className = `skill-node ${node.status}`;
+            const label = node.status.toUpperCase();
+            const badgeStyle = node.status === 'mastered' ? 'color:var(--sage);border-color:var(--sage);' : node.status === 'active' ? 'color:var(--amber);border-color:var(--amber-dark);' : 'color:var(--text-muted);';
+            el.innerHTML = `
+              <div style="font-size:14px; font-weight:800;">${escapeHtml(node.name)}</div>
               <div class="node-right">
-                <div class="node-pr">${escapeHtml(node.pr)}</div>
-                <div class="node-status">${statusText}</div>
+                <span class="diff-badge" style="${badgeStyle}">${label}</span>
               </div>
             `;
-
-            btn.addEventListener('click', () => openSkillModal(path.id, node.id));
-            wrap.appendChild(btn);
-            chain.appendChild(wrap);
+            el.addEventListener('click', () => {
+              node.status = node.status === 'locked' ? 'active' : node.status === 'active' ? 'mastered' : 'locked';
+              saveState();
+              renderSkillTree();
+              showToast(`${node.name}: ${node.status.toUpperCase()}`);
+            });
+            tl.appendChild(el);
           });
-
-          container.appendChild(card);
+          container.appendChild(wrap);
         });
       }
-
-      let modalTempStatus = 'locked';
-      function openSkillModal(pathId, nodeId) {
-        const path = state.skillPaths.find(p => p.id === pathId);
-        const node = path?.nodes.find(n => n.id === nodeId);
-        if (!node) return;
-        activeSkillRef = { pathId, nodeId };
-        modalTempStatus = node.status;
-
-        document.getElementById('modalSkillName').textContent = node.name;
-        document.getElementById('modalSkillCriteria').textContent = `${node.criteria} • Reward: +${node.xp} XP`;
-        document.getElementById('modalPrInput').value = node.pr === '—' ? '' : node.pr;
-        updateModalStatusPills();
-        document.getElementById('skillModal').classList.add('open');
-      }
-
-      function updateModalStatusPills() {
-        document.querySelectorAll('#modalStatusPills .status-pill-btn').forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.status === modalTempStatus);
-        });
-      }
-
-      document.querySelectorAll('#modalStatusPills .status-pill-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          modalTempStatus = btn.dataset.status;
-          updateModalStatusPills();
-        });
-      });
-
-      document.getElementById('closeSkillModal').addEventListener('click', () => {
-        document.getElementById('skillModal').classList.remove('open');
-      });
-
-      document.getElementById('saveSkillModalBtn').addEventListener('click', () => {
-        if (!activeSkillRef) return;
-        const path = state.skillPaths.find(p => p.id === activeSkillRef.pathId);
-        const node = path?.nodes.find(n => n.id === activeSkillRef.nodeId);
-        if (!node) return;
-
-        const wasUnlocked = node.status === 'unlocked';
-        node.status = modalTempStatus;
-        const newPr = document.getElementById('modalPrInput').value.trim();
-        node.pr = newPr || '—';
-        saveState();
-
-        if (!wasUnlocked && node.status === 'unlocked') {
-          playLevelUpChime();
-          addXp(node.xp, `Mastered ${node.name}!`);
-        } else {
-          showToast('Skill updated', 'cyan');
-        }
-
-        document.getElementById('skillModal').classList.remove('open');
-        renderSkillTree();
-        renderHistory();
-      });
 
       // Timers
-      const soundBtn = document.getElementById('btnSoundToggle');
-      function updateSoundBtn() {
-        soundBtn.textContent = state.soundEnabled ? '🔊 Sound' : '🔇 Muted';
-      }
-      updateSoundBtn();
-      soundBtn.addEventListener('click', () => {
-        state.soundEnabled = !state.soundEnabled;
-        saveState();
-        updateSoundBtn();
-      });
-
-      const modeRestBtn = document.getElementById('modeRestBtn');
-      const modeHoldBtn = document.getElementById('modeHoldBtn');
-      const restPanel = document.getElementById('restTimerPanel');
-      const holdPanel = document.getElementById('holdTimerPanel');
-
-      function setTimerMode(mode) {
-        const isRest = mode === 'rest';
-        modeRestBtn.classList.toggle('active', isRest);
-        modeHoldBtn.classList.toggle('active', !isRest);
-        restPanel.style.display = isRest ? 'block' : 'none';
-        holdPanel.style.display = isRest ? 'none' : 'block';
-      }
-      modeRestBtn.addEventListener('click', () => setTimerMode('rest'));
-      modeHoldBtn.addEventListener('click', () => setTimerMode('hold'));
-
-      // REST TIMER LOGIC
-      let restTotal = 90;
-      let restRemaining = 90;
-      let restInterval = null;
-
-      function formatMMSS(sec) {
-        const s = Math.max(0, Math.ceil(sec));
-        const m = Math.floor(s / 60);
-        const r = s % 60;
-        return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
-      }
-
+      let restTotal = 90, restLeft = 90, restIv = null;
       function renderRestTimer() {
-        document.getElementById('restDigits').textContent = formatMMSS(restRemaining);
-        const frac = restTotal > 0 ? (restRemaining / restTotal) : 0;
-        document.getElementById('restRingProgress').style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - frac);
+        const m = String(Math.floor(restLeft / 60)).padStart(2, '0');
+        const s = String(restLeft % 60).padStart(2, '0');
+        document.getElementById('restDisplay').textContent = `${m}:${s}`;
       }
-
-      document.querySelectorAll('#restPresets .preset-chip').forEach(chip => {
-        chip.addEventListener('click', () => {
-          document.querySelectorAll('#restPresets .preset-chip').forEach(c => c.classList.remove('active'));
-          chip.classList.add('active');
-          clearInterval(restInterval);
-          restInterval = null;
-          restTotal = parseInt(chip.dataset.sec, 10);
-          restRemaining = restTotal;
-          document.getElementById('restStateLabel').textContent = 'READY';
-          document.getElementById('restStartPauseBtn').textContent = 'Start';
+      document.querySelectorAll('#restPresets .preset-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#restPresets .preset-chip').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          clearInterval(restIv); restIv = null;
+          document.getElementById('btnRestToggle').textContent = 'Start';
+          restTotal = restLeft = parseInt(btn.dataset.sec, 10);
           renderRestTimer();
         });
       });
-
-      document.getElementById('restMinus15').addEventListener('click', () => {
-        restRemaining = Math.max(5, restRemaining - 15);
-        restTotal = Math.max(restTotal, restRemaining);
-        renderRestTimer();
-      });
-
-      document.getElementById('restPlus15').addEventListener('click', () => {
-        restRemaining += 15;
-        restTotal = Math.max(restTotal, restRemaining);
-        renderRestTimer();
-      });
-
-      document.getElementById('restStartPauseBtn').addEventListener('click', () => {
-        ensureAudio();
-        if (restInterval) {
-          clearInterval(restInterval);
-          restInterval = null;
-          document.getElementById('restStateLabel').textContent = 'PAUSED';
-          document.getElementById('restStartPauseBtn').textContent = 'Resume';
-          return;
-        }
-        if (restRemaining <= 0) restRemaining = restTotal;
-        document.getElementById('restStateLabel').textContent = 'RESTING';
-        document.getElementById('restStartPauseBtn').textContent = 'Pause';
-        restInterval = setInterval(() => {
-          restRemaining -= 1;
-          if (restRemaining <= 3 && restRemaining > 0) {
-            playBeep(false);
-          }
-          if (restRemaining <= 0) {
-            restRemaining = 0;
-            clearInterval(restInterval);
-            restInterval = null;
-            document.getElementById('restStateLabel').textContent = 'TIME UP!';
-            document.getElementById('restStartPauseBtn').textContent = 'Start';
-            playBeep(true);
-            playSetChime();
-            showToast('Rest complete — next set!', 'cyan');
-          }
-          renderRestTimer();
-        }, 1000);
-      });
-
-      document.getElementById('restResetBtn').addEventListener('click', () => {
-        clearInterval(restInterval);
-        restInterval = null;
-        restRemaining = restTotal;
-        document.getElementById('restStateLabel').textContent = 'READY';
-        document.getElementById('restStartPauseBtn').textContent = 'Start';
-        renderRestTimer();
-      });
-
-      // STATIC HOLD TIMER LOGIC
-      let prepSec = 5;
-      let targetSec = 10;
-      let holdPhase = 'idle'; // idle | prep | holding
-      let holdInterval = null;
-      let prepLeft = 0;
-      let holdElapsed = 0;
-      let targetBeeped = false;
-
-      document.querySelectorAll('#prepPresets .preset-chip').forEach(chip => {
-        chip.addEventListener('click', () => {
-          document.querySelectorAll('#prepPresets .preset-chip').forEach(c => c.classList.remove('active'));
-          chip.classList.add('active');
-          prepSec = parseInt(chip.dataset.prep, 10);
-        });
-      });
-
-      document.querySelectorAll('#targetPresets .preset-chip').forEach(chip => {
-        chip.addEventListener('click', () => {
-          document.querySelectorAll('#targetPresets .preset-chip').forEach(c => c.classList.remove('active'));
-          chip.classList.add('active');
-          targetSec = parseInt(chip.dataset.target, 10);
-        });
-      });
-
-      function renderHoldDigits(secFloat) {
-        const whole = Math.floor(secFloat);
-        const tenths = Math.floor((secFloat - whole) * 10);
-        document.getElementById('holdDigits').innerHTML = `${String(whole).padStart(2, '0')}<span class="tenths">.${tenths}s</span>`;
-        const ring = document.getElementById('holdRingProgress');
-        if (targetSec > 0 && holdPhase === 'holding') {
-          const frac = Math.min(1, secFloat / targetSec);
-          ring.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - frac);
-          ring.style.stroke = secFloat >= targetSec ? '#10b981' : '#f59e0b';
-        } else if (holdPhase === 'prep') {
-          const frac = prepSec > 0 ? Math.max(0, secFloat / prepSec) : 0;
-          ring.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - frac);
-          ring.style.stroke = '#06b6d4';
+      document.getElementById('btnRestToggle').addEventListener('click', () => {
+        const btn = document.getElementById('btnRestToggle');
+        if (restIv) {
+          clearInterval(restIv); restIv = null; btn.textContent = 'Start';
         } else {
-          ring.style.strokeDashoffset = RING_CIRCUMFERENCE;
-          ring.style.stroke = '#f59e0b';
-        }
-      }
-
-      document.getElementById('holdStartBtn').addEventListener('click', () => {
-        ensureAudio();
-        if (holdPhase !== 'idle') {
-          // Stop & keep time
-          clearInterval(holdInterval);
-          holdInterval = null;
-          holdPhase = 'idle';
-          document.getElementById('holdStateLabel').textContent = 'STOPPED';
-          document.getElementById('holdStartBtn').textContent = 'Start Hold';
-          return;
-        }
-        holdElapsed = 0;
-        targetBeeped = false;
-        document.getElementById('holdLogBtn').disabled = true;
-
-        if (prepSec > 0) {
-          holdPhase = 'prep';
-          prepLeft = prepSec;
-          document.getElementById('holdStateLabel').textContent = 'GET INTO POSITION';
-          document.getElementById('holdStartBtn').textContent = 'Stop';
-          renderHoldDigits(prepLeft);
-          let lastWhole = Math.ceil(prepLeft);
-          holdInterval = setInterval(() => {
-            prepLeft -= 0.1;
-            const cw = Math.ceil(prepLeft);
-            if (cw < lastWhole && cw > 0) {
-              playBeep(false);
-              lastWhole = cw;
+          btn.textContent = 'Pause';
+          restIv = setInterval(() => {
+            restLeft--;
+            renderRestTimer();
+            if (restLeft <= 0) {
+              clearInterval(restIv); restIv = null; btn.textContent = 'Start';
+              restLeft = restTotal; playBeep(920, 0.25); showToast('Rest complete!');
             }
-            if (prepLeft <= 0) {
-              clearInterval(holdInterval);
-              startHoldingPhase();
+          }, 1000);
+        }
+      });
+      document.getElementById('btnRestReset').addEventListener('click', () => {
+        clearInterval(restIv); restIv = null; restLeft = restTotal;
+        document.getElementById('btnRestToggle').textContent = 'Start';
+        renderRestTimer();
+      });
+
+      let holdIv = null, holdMs = 0, prepLeft = 0;
+      function renderHoldDigits(ms) {
+        document.getElementById('holdDisplay').textContent = prepLeft > 0 ? `PREP ${prepLeft}` : `${(ms / 1000).toFixed(1)}s`;
+      }
+      document.getElementById('btnHoldToggle').addEventListener('click', () => {
+        const btn = document.getElementById('btnHoldToggle');
+        if (holdIv) {
+          clearInterval(holdIv); holdIv = null; btn.textContent = 'Start Hold';
+        } else {
+          btn.textContent = 'Stop';
+          prepLeft = holdMs === 0 ? 3 : 0;
+          if (prepLeft > 0) playBeep(520, 0.08);
+          let last = Date.now(), prepAccum = 0;
+          holdIv = setInterval(() => {
+            const now = Date.now(), dt = now - last; last = now;
+            if (prepLeft > 0) {
+              prepAccum += dt;
+              if (prepAccum >= 1000) {
+                prepAccum -= 1000; prepLeft--;
+                playBeep(prepLeft === 0 ? 880 : 520, 0.09);
+              }
             } else {
-              renderHoldDigits(prepLeft);
+              holdMs += dt;
             }
+            renderHoldDigits(holdMs);
           }, 100);
-        } else {
-          startHoldingPhase();
         }
       });
-
-      function startHoldingPhase() {
-        holdPhase = 'holding';
-        playBeep(true);
-        document.getElementById('holdStateLabel').textContent = 'HOLDING!';
-        document.getElementById('holdStartBtn').textContent = 'Stop';
-        document.getElementById('holdLogBtn').disabled = false;
-        holdInterval = setInterval(() => {
-          holdElapsed += 0.1;
-          if (targetSec > 0 && !targetBeeped && holdElapsed >= targetSec) {
-            targetBeeped = true;
-            playSetChime();
-            showToast(`Target ${targetSec}s reached!`, 'emerald');
-          }
-          renderHoldDigits(holdElapsed);
-        }, 100);
-      }
-
-      document.getElementById('holdResetBtn').addEventListener('click', () => {
-        clearInterval(holdInterval);
-        holdInterval = null;
-        holdPhase = 'idle';
-        holdElapsed = 0;
-        document.getElementById('holdStateLabel').textContent = 'READY';
-        document.getElementById('holdStartBtn').textContent = 'Start Hold';
-        document.getElementById('holdLogBtn').disabled = true;
+      document.getElementById('btnHoldReset').addEventListener('click', () => {
+        clearInterval(holdIv); holdIv = null; holdMs = 0; prepLeft = 0;
+        document.getElementById('btnHoldToggle').textContent = 'Start Hold';
         renderHoldDigits(0);
       });
 
-      document.getElementById('holdLogBtn').addEventListener('click', () => {
-        if (holdInterval) {
-          clearInterval(holdInterval);
-          holdInterval = null;
-          holdPhase = 'idle';
-          document.getElementById('holdStartBtn').textContent = 'Start Hold';
-          document.getElementById('holdStateLabel').textContent = 'RECORDED';
-        }
-        const rounded = holdElapsed.toFixed(1);
-        document.getElementById('loggedHoldDisplay').textContent = `${rounded}s`;
-        const sel = document.getElementById('logHoldSkillSelect');
-        sel.innerHTML = '';
-        state.skillPaths.forEach(p => {
-          p.nodes.forEach(n => {
-            if (n.unit === 's') {
-              const opt = document.createElement('option');
-              opt.value = `${p.id}|${n.id}`;
-              opt.textContent = `${n.name} (PR: ${n.pr})`;
-              sel.appendChild(opt);
-            }
-          });
+      // Records Tab
+      let recFilter = 'all';
+      function renderRecords() {
+        const list = document.getElementById('recordsList');
+        const records = state.exerciseRecords || {};
+        list.innerHTML = EXERCISE_LIBRARY.filter(e => recFilter === 'all' || e.diff === recFilter).map(ex => {
+          const rec = records[ex.name];
+          const diffClass = ex.diff === 'advanced' ? 'diff-advanced' : ex.diff === 'beginner' ? 'diff-beginner' : 'diff-intermediate';
+          return `
+            <div class="record-row">
+              <div style="min-width:0;">
+                <div style="font-size:14px; font-weight:900; text-transform:uppercase;">${escapeHtml(ex.name)}</div>
+                <div style="display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin-top:3px;">
+                  <span class="diff-badge ${diffClass}">${ex.diff}</span>
+                  ${renderTags(ex.tags)}
+                  <span style="font-family:var(--font-mono); font-size:10px; color:var(--text-muted);">${rec ? `Updated ${escapeHtml(rec.date)}` : 'No PR logged yet'}</span>
+                </div>
+              </div>
+              <div style="font-family:var(--font-mono); font-size:14px; font-weight:900; color:${rec ? 'var(--amber)' : 'var(--text-dim)'}; white-space:nowrap;">${rec ? escapeHtml(rec.val) : '—'}</div>
+            </div>
+          `;
+        }).join('');
+      }
+      document.querySelectorAll('#recordsFilterRow .preset-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('#recordsFilterRow .preset-chip').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          recFilter = chip.dataset.recfilter;
+          renderRecords();
         });
-        document.getElementById('logHoldModal').classList.add('open');
       });
 
-      document.getElementById('closeLogHoldModal').addEventListener('click', () => {
-        document.getElementById('logHoldModal').classList.remove('open');
-      });
-
-      document.getElementById('confirmLogHoldBtn').addEventListener('click', () => {
-        const val = document.getElementById('logHoldSkillSelect').value;
-        if (!val) return;
-        const [pathId, nodeId] = val.split('|');
-        const path = state.skillPaths.find(p => p.id === pathId);
-        const node = path?.nodes.find(n => n.id === nodeId);
-        if (node) {
-          node.pr = `${holdElapsed.toFixed(1)}s`;
-          if (node.status === 'locked') node.status = 'progress';
-          saveState();
-          renderSkillTree();
-        }
-        document.getElementById('logHoldModal').classList.remove('open');
-        playSetChime();
-        addXp(15, `Logged ${holdElapsed.toFixed(1)}s hold`);
-      });
-
-      // History & Data
+      // History Tab
       function renderHistory() {
-        const info = getLevelInfo(state.xp);
-        document.getElementById('statLevel').textContent = info.level;
-        document.getElementById('statXp').textContent = state.xp.toLocaleString();
-        let totalSkills = 0;
-        let mastered = 0;
-        state.skillPaths.forEach(p => p.nodes.forEach(n => {
-          totalSkills++;
-          if (n.status === 'unlocked') mastered++;
-        }));
-        document.getElementById('statSkills').textContent = `${mastered} / ${totalSkills}`;
-        document.getElementById('statWorkouts').textContent = state.totalWorkouts;
-
         const list = document.getElementById('historyList');
         if (!state.history.length) {
-          list.innerHTML = `<p class="muted-note">No quests completed yet. Finish today's workout and press "Complete Daily Quest"!</p>`;
+          list.innerHTML = `<p class="muted-note">No completed quests yet.</p>`;
           return;
         }
-        list.innerHTML = state.history.map(item => `
-          <div class="history-item">
+        list.innerHTML = state.history.slice(0, 20).map(h => `
+          <div class="record-row">
             <div>
-              <div class="history-date">${escapeHtml(item.date)} • ${item.setsDone} sets logged</div>
-              <div class="history-title">${escapeHtml(item.title)}</div>
+              <div style="font-size:13px; font-weight:800;">${escapeHtml(h.name)}</div>
+              <div style="font-family:var(--font-mono); font-size:10px; color:var(--text-muted);">${escapeHtml(h.date)}</div>
             </div>
-            <div class="history-xp">+${item.xp} XP</div>
+            <span style="font-family:var(--font-mono); font-size:12px; font-weight:900; color:var(--sage);">+${h.xp} XP</span>
           </div>
         `).join('');
       }
 
       document.getElementById('btnExportJson').addEventListener('click', () => {
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = url;
-        a.download = `calisthenics-rpg-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.href = URL.createObjectURL(blob);
+        a.download = `calirpg-backup-${todayKey()}.json`;
         a.click();
-        URL.revokeObjectURL(url);
-        showToast('Backup exported!', 'cyan');
       });
-
-      document.getElementById('btnImportJson').addEventListener('click', () => {
-        document.getElementById('importFileInput').click();
-      });
-
-      document.getElementById('importFileInput').addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const parsed = JSON.parse(reader.result);
-            state = { ...defaultState(), ...parsed };
-            saveState();
-            renderAll();
-            showToast('Backup imported!', 'emerald');
-          } catch (err) {
-            showToast('Invalid JSON file', 'rose');
-          }
-        };
-        reader.readAsText(file);
-        e.target.value = '';
-      });
-
-      document.getElementById('btnResetAll').addEventListener('click', () => {
-        if (confirm('Reset ALL XP, streaks, skill PRs, and workout history? This cannot be undone.')) {
-          localStorage.removeItem(STORAGE_KEY);
-          state = defaultState();
-          renderAll();
-          showToast('All progress reset', 'rose');
-        }
-      });
-
-      // Share Card / Export to Image (Pure Canvas)
-      let shareFormat = 'feed'; // 'feed' (1080x1350) | 'story' (1080x1920)
-      const shareModal = document.getElementById('shareCardModal');
-      const shareCanvas = document.getElementById('shareCanvas');
-      const shareCtx = shareCanvas.getContext('2d');
-
-      function openShareModal() {
-        shareModal.classList.add('open');
-        shareCanvas.classList.toggle('story-mode', shareFormat === 'story');
-        drawShareCard();
-      }
-
-      document.getElementById('btnOpenShareCard').addEventListener('click', openShareModal);
-      document.getElementById('closeShareModal').addEventListener('click', () => {
-        shareModal.classList.remove('open');
-      });
-
-      document.querySelectorAll('.format-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          shareFormat = btn.dataset.fmt;
-          document.querySelectorAll('.format-btn').forEach(b => b.classList.toggle('active', b === btn));
-          shareCanvas.classList.toggle('story-mode', shareFormat === 'story');
-          drawShareCard();
-        });
-      });
-
-      ['optRankXp', 'optStreak', 'optWorkout', 'optSkills', 'optFooter'].forEach(id => {
-        document.getElementById(id).addEventListener('change', drawShareCard);
-      });
-
-      function drawHardBox(ctx, x, y, w, h, fill, border, shadowOffset = 8) {
-        ctx.fillStyle = '#080807';
-        ctx.fillRect(x + shadowOffset, y + shadowOffset, w, h);
-        ctx.fillStyle = fill;
-        ctx.fillRect(x, y, w, h);
-        ctx.strokeStyle = border;
-        ctx.lineWidth = 3;
-        ctx.strokeRect(x, y, w, h);
-      }
-
-      function drawShareCard() {
-        const W = 1080;
-        const H = shareFormat === 'story' ? 1920 : 1350;
-
-        // Render full-resolution image on an offscreen canvas so export stays crisp
-        const offscreen = document.createElement('canvas');
-        offscreen.width = W;
-        offscreen.height = H;
-        const ctx = offscreen.getContext('2d');
-
-        const showRank = document.getElementById('optRankXp').checked;
-        const showStreak = document.getElementById('optStreak').checked;
-        const showWorkout = document.getElementById('optWorkout').checked;
-        const showSkills = document.getElementById('optSkills').checked;
-        const showFooter = document.getElementById('optFooter').checked;
-
-        // Background: Matte Asphalt + Subtle Field Manual Grid
-        ctx.fillStyle = '#121210';
-        ctx.fillRect(0, 0, W, H);
-        ctx.strokeStyle = 'rgba(240, 236, 225, 0.04)';
-        ctx.lineWidth = 2;
-        const gridSize = 40;
-        for (let gx = 0; gx <= W; gx += gridSize) {
-          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
-        }
-        for (let gy = 0; gy <= H; gy += gridSize) {
-          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
-        }
-
-        // Outer Frame Border
-        ctx.strokeStyle = '#4a463d';
-        ctx.lineWidth = 6;
-        ctx.strokeRect(32, 32, W - 64, H - 64);
-
-        const padX = 76;
-        const innerW = W - padX * 2;
-        let y = shareFormat === 'story' ? 140 : 88;
-
-        // Top Header Placard
-        ctx.fillStyle = '#e59f24';
-        ctx.fillRect(padX, y, 220, 40);
-        ctx.fillStyle = '#0e0e0c';
-        ctx.font = '900 22px ui-monospace, SFMono-Regular, Menlo, monospace';
-        ctx.fillText('TRAINING LOG', padX + 20, y + 28);
-
-        const isoDate = new Date().toISOString().slice(0, 10);
-        ctx.fillStyle = '#8e8a80';
-        ctx.textAlign = 'right';
-        ctx.font = '800 22px ui-monospace, SFMono-Regular, Menlo, monospace';
-        ctx.fillText(`REF // ${isoDate}`, W - padX, y + 28);
-        ctx.textAlign = 'left';
-
-        y += 74;
-        ctx.fillStyle = '#f0ece1';
-        ctx.font = '900 54px "Arial Narrow", Impact, -apple-system, sans-serif';
-        ctx.fillText('CALISTHENICS RPG', padX, y + 36);
-        y += 66;
-
-        ctx.strokeStyle = '#e59f24';
-        ctx.lineWidth = 4;
-        ctx.beginPath(); ctx.moveTo(padX, y); ctx.lineTo(W - padX, y); ctx.stroke();
-        y += 38;
-
-        // Section 1: Rank, Level & Segmented XP Bar
-        if (showRank) {
-          const info = getLevelInfo(state.xp);
-          const rankIdx = Math.min(RANKS.length - 1, Math.floor((info.level - 1) / 2));
-          const rankName = RANKS[rankIdx].toUpperCase();
-
-          drawHardBox(ctx, padX, y, innerW, 190, '#1b1a17', '#4a463d', 8);
-
-          // Level Square
-          ctx.fillStyle = '#e59f24';
-          ctx.fillRect(padX + 28, y + 30, 126, 126);
-          ctx.strokeStyle = '#0e0e0c';
-          ctx.lineWidth = 4;
-          ctx.strokeRect(padX + 28, y + 30, 126, 126);
-          ctx.fillStyle = '#0e0e0c';
-          ctx.textAlign = 'center';
-          ctx.font = '900 20px ui-monospace, SFMono-Regular, Menlo, monospace';
-          ctx.fillText('LVL', padX + 91, y + 66);
-          ctx.font = '900 62px ui-monospace, SFMono-Regular, Menlo, monospace';
-          ctx.fillText(String(info.level), padX + 91, y + 128);
-          ctx.textAlign = 'left';
-
-          // Rank & XP
-          const rx = padX + 184;
-          const rw = innerW - 216;
-          ctx.fillStyle = '#8e8a80';
-          ctx.font = '800 20px ui-monospace, SFMono-Regular, Menlo, monospace';
-          ctx.fillText('CURRENT CLASSIFICATION', rx, y + 54);
-          ctx.fillStyle = '#f0ece1';
-          ctx.font = '900 40px "Arial Narrow", Impact, sans-serif';
-          ctx.fillText(rankName, rx, y + 98);
-
-          // Segmented XP Bar
-          const barY = y + 122;
-          const barH = 30;
-          ctx.fillStyle = '#0e0e0c';
-          ctx.fillRect(rx, barY, rw, barH);
-          ctx.strokeStyle = '#4a463d';
-          ctx.lineWidth = 2;
-          ctx.strokeRect(rx, barY, rw, barH);
-
-          const totalSegs = 20;
-          const filledSegs = Math.round((info.pct / 100) * totalSegs);
-          const segGap = 4;
-          const segW = (rw - segGap * (totalSegs + 1)) / totalSegs;
-          for (let i = 0; i < totalSegs; i++) {
-            ctx.fillStyle = i < filledSegs ? '#e59f24' : '#25231f';
-            ctx.fillRect(rx + segGap + i * (segW + segGap), barY + 4, segW, barH - 8);
-          }
-
-          ctx.fillStyle = '#e59f24';
-          ctx.textAlign = 'right';
-          ctx.font = '800 18px ui-monospace, SFMono-Regular, Menlo, monospace';
-          ctx.fillText(`${state.xp.toLocaleString()} TOTAL XP`, rx + rw, y + 54);
-          ctx.textAlign = 'left';
-
-          y += 226;
-        }
-
-        // Section 2: Streak & Total Sessions
-        if (showStreak) {
-          const boxGap = 24;
-          const boxW = (innerW - boxGap * 2) / 3;
-          let totalSkills = 0;
-          let mastered = 0;
-          state.skillPaths.forEach(p => p.nodes.forEach(n => {
-            totalSkills++;
-            if (n.status === 'unlocked') mastered++;
-          }));
-
-          const stats = [
-            { label: 'STREAK', val: `${state.streak}D`, color: '#e59f24' },
-            { label: 'QUESTS', val: `${state.totalWorkouts}`, color: '#f0ece1' },
-            { label: 'SKILLS', val: `${mastered}/${totalSkills}`, color: '#6b9e78' }
-          ];
-
-          stats.forEach((st, i) => {
-            const bx = padX + i * (boxW + boxGap);
-            drawHardBox(ctx, bx, y, boxW, 134, '#1b1a17', '#4a463d', 6);
-            ctx.fillStyle = '#8e8a80';
-            ctx.textAlign = 'center';
-            ctx.font = '800 20px ui-monospace, SFMono-Regular, Menlo, monospace';
-            ctx.fillText(st.label, bx + boxW / 2, y + 42);
-            ctx.fillStyle = st.color;
-            ctx.font = '900 50px ui-monospace, SFMono-Regular, Menlo, monospace';
-            ctx.fillText(st.val, bx + boxW / 2, y + 102);
-          });
-          ctx.textAlign = 'left';
-          y += 172;
-        }
-
-        // Section 3: Today's Completed Exercises & Sets (or latest session)
-        if (showWorkout) {
-          const activePlan = WEEK_PLAN.find(p => p.dayIndex === state.selectedDay) || WEEK_PLAN[0];
-          const bucket = getDayBucket(activePlan.dayIndex);
-          const doneExercises = activePlan.exercises.map(ex => {
-            let doneCount = 0;
-            for (let i = 0; i < ex.sets; i++) {
-              if (bucket.sets[`${ex.id}_s${i}`]?.done) doneCount++;
-            }
-            return { name: ex.name, doneCount, totalSets: ex.sets };
-          }).filter(e => e.doneCount > 0);
-
-          const maxItems = shareFormat === 'story' ? 6 : 5;
-          const displayList = doneExercises.slice(0, maxItems);
-          const boxH = displayList.length ? (96 + displayList.length * 48) : 148;
-
-          drawHardBox(ctx, padX, y, innerW, boxH, '#1b1a17', '#4a463d', 8);
-          ctx.fillStyle = '#e59f24';
-          ctx.font = '900 22px ui-monospace, SFMono-Regular, Menlo, monospace';
-          ctx.fillText(`SESSION // ${activePlan.badge}`, padX + 28, y + 42);
-
-          ctx.fillStyle = '#8e8a80';
-          ctx.textAlign = 'right';
-          ctx.font = '800 18px ui-monospace, SFMono-Regular, Menlo, monospace';
-          ctx.fillText(bucket.questCompleted ? 'STATUS: CLEARED' : 'STATUS: ACTIVE', W - padX - 28, y + 42);
-          ctx.textAlign = 'left';
-
-          if (!displayList.length) {
-            ctx.fillStyle = '#8e8a80';
-            ctx.font = '700 24px ui-monospace, SFMono-Regular, Menlo, monospace';
-            const latest = state.history[0];
-            if (latest) {
-              ctx.fillText(`LAST LOG: ${latest.title.toUpperCase()}`, padX + 28, y + 96);
-            } else {
-              ctx.fillText('CHECK OFF SETS TO SHOW SUMMARY HERE', padX + 28, y + 96);
-            }
-          } else {
-            let ly = y + 86;
-            displayList.forEach(item => {
-              ctx.fillStyle = '#6b9e78';
-              ctx.font = '900 22px ui-monospace, SFMono-Regular, Menlo, monospace';
-              ctx.fillText('■', padX + 28, ly);
-              ctx.fillStyle = '#f0ece1';
-              ctx.font = '800 24px "Arial Narrow", Impact, sans-serif';
-              ctx.fillText(item.name.toUpperCase(), padX + 60, ly);
-              ctx.fillStyle = '#e59f24';
-              ctx.textAlign = 'right';
-              ctx.font = '800 22px ui-monospace, SFMono-Regular, Menlo, monospace';
-              ctx.fillText(`${item.doneCount}/${item.totalSets} SETS`, W - padX - 28, ly);
-              ctx.textAlign = 'left';
-              ly += 48;
-            });
-          }
-
-          y += boxH + 36;
-        }
-
-        // Section 4: Skill Tree Milestones (MU & FL)
-        if (showSkills) {
-          const pullPath = state.skillPaths.find(p => p.id === 'pull');
-          const flPath = state.skillPaths.find(p => p.id === 'fl');
-          const targetPaths = [
-            { label: 'MUSCLE-UP PATH', path: pullPath, color: '#e59f24' },
-            { label: 'FRONT LEVER PATH', path: flPath, color: '#6b9e78' }
-          ].filter(tp => tp.path);
-
-          drawHardBox(ctx, padX, y, innerW, 240, '#1b1a17', '#4a463d', 8);
-          ctx.fillStyle = '#f0ece1';
-          ctx.font = '900 22px ui-monospace, SFMono-Regular, Menlo, monospace';
-          ctx.fillText('SKILL TREE MILESTONES', padX + 28, y + 42);
-
-          let sy = y + 86;
-          targetPaths.forEach(tp => {
-            const total = tp.path.nodes.length;
-            const done = tp.path.nodes.filter(n => n.status === 'unlocked').length;
-            const pct = Math.round((done / total) * 100);
-            const currentNode = tp.path.nodes.find(n => n.status !== 'unlocked') || tp.path.nodes[total - 1];
-
-            ctx.fillStyle = '#f0ece1';
-            ctx.font = '800 22px "Arial Narrow", Impact, sans-serif';
-            ctx.fillText(`${tp.label} — NEXT: ${currentNode.name.toUpperCase()}`, padX + 28, sy);
-
-            ctx.fillStyle = tp.color;
-            ctx.textAlign = 'right';
-            ctx.font = '900 22px ui-monospace, SFMono-Regular, Menlo, monospace';
-            ctx.fillText(`${pct}%`, W - padX - 28, sy);
-            ctx.textAlign = 'left';
-
-            const bx = padX + 28;
-            const bw = innerW - 56;
-            const by = sy + 14;
-            ctx.fillStyle = '#0e0e0c';
-            ctx.fillRect(bx, by, bw, 22);
-            ctx.fillStyle = tp.color;
-            ctx.fillRect(bx + 3, by + 3, Math.max(8, (bw - 6) * (done / total)), 16);
-            sy += 74;
-          });
-
-          y += 276;
-        }
-
-        // Section 5: Footer Watermark
-        if (showFooter) {
-          const fy = H - 108;
-          ctx.strokeStyle = '#2f2d28';
-          ctx.lineWidth = 3;
-          ctx.beginPath(); ctx.moveTo(padX, fy); ctx.lineTo(W - padX, fy); ctx.stroke();
-
-          ctx.fillStyle = '#8e8a80';
-          ctx.font = '800 20px ui-monospace, SFMono-Regular, Menlo, monospace';
-          ctx.fillText(`FIELD LOG // ${isoDate}`, padX, fy + 40);
-
-          ctx.fillStyle = '#e59f24';
-          ctx.textAlign = 'right';
-          ctx.font = '900 22px ui-monospace, SFMono-Regular, Menlo, monospace';
-          ctx.fillText('NO EXCUSES. JUST REPS.', W - padX, fy + 40);
-          ctx.textAlign = 'left';
-        }
-
-        // Draw downscaled, phone-friendly preview onto the visible #shareCanvas
-        const prevW = shareFormat === 'story' ? 468 : 540;
-        const prevH = shareFormat === 'story' ? 832 : 675;
-        shareCanvas.width = prevW;
-        shareCanvas.height = prevH;
-        shareCtx.clearRect(0, 0, prevW, prevH);
-        shareCtx.drawImage(offscreen, 0, 0, prevW, prevH);
-
-        return offscreen;
-      }
-
-      document.getElementById('btnDownloadPng').addEventListener('click', () => {
-        const fullCanvas = drawShareCard();
-        const url = fullCanvas.toDataURL('image/png');
-        const a = document.createElement('a');
-        const isoDate = new Date().toISOString().slice(0, 10);
-        a.href = url;
-        a.download = `calisthenics-log-${isoDate}.png`;
-        a.click();
-        showToast('PNG downloaded!', 'emerald');
-      });
-
-      document.getElementById('btnCopyPng').addEventListener('click', () => {
-        const fullCanvas = drawShareCard();
-        if (!navigator.clipboard || typeof ClipboardItem === 'undefined') {
-          showToast('Copy unsupported — use Download PNG', 'rose');
-          return;
-        }
-        fullCanvas.toBlob(async (blob) => {
-          if (!blob) {
-            showToast('Failed to create image', 'rose');
-            return;
-          }
-          try {
-            await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-            showToast('Image copied to clipboard!', 'emerald');
-          } catch (err) {
-            showToast('Copy blocked — use Download PNG', 'rose');
-          }
-        }, 'image/png');
+      document.getElementById('btnWipeData').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        state = defaultState();
+        renderAll();
+        openBundleModal(false);
+        showToast('Local data wiped');
       });
 
       // Navigation
-      function switchTab(tabName, timerMode) {
+      function switchTab(tab) {
         document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-        document.getElementById(`tab-${tabName}`).classList.add('active');
-        document.querySelectorAll('.nav-btn').forEach(b => {
-          b.classList.toggle('active', b.dataset.tab === tabName);
-        });
-        if (tabName === 'timers' && timerMode) {
-          setTimerMode(timerMode);
-        }
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(`tab-${tab}`).classList.add('active');
+        document.querySelector(`.nav-btn[data-tab="${tab}"]`).classList.add('active');
       }
-
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
 
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
+      // Bundle Modal
+      function openBundleModal(allowClose = true) {
+        document.getElementById('closeBundleModal').style.display = allowClose ? 'inline-flex' : 'none';
+        document.querySelectorAll('.bundle-card').forEach(c => c.classList.toggle('selected', c.dataset.bundle === state.bundle));
+        document.getElementById('bundleModal').classList.add('open');
       }
+      document.getElementById('btnChangeBundle').addEventListener('click', () => openBundleModal(true));
+      document.getElementById('closeBundleModal').addEventListener('click', () => document.getElementById('bundleModal').classList.remove('open'));
+      document.querySelectorAll('.bundle-card').forEach(card => {
+        card.addEventListener('click', () => {
+          state.bundle = card.dataset.bundle;
+          state.customMenus = {};
+          saveState();
+          document.getElementById('bundleModal').classList.remove('open');
+          renderQuests();
+          showToast(`${state.bundle.toUpperCase()} bundle active!`);
+        });
+      });
+
+      // Menu Editor Modal
+      let libFilter = 'all';
+      function openMenuEditor() {
+        const activePlan = WEEK_PLAN.find(p => p.dayIndex === state.selectedDay) || WEEK_PLAN[0];
+        document.getElementById('menuEditorTitle').textContent = `Edit ${activePlan.short} Menu`;
+        renderMenuEditor();
+        document.getElementById('menuEditorModal').classList.add('open');
+      }
+      function renderMenuEditor() {
+        const dayIdx = state.selectedDay;
+        const currentEx = getExercisesForDay(dayIdx);
+        const rec = getBalanceRecommendation(currentEx);
+        const recEl = document.getElementById('editorRecBanner');
+        recEl.className = `rec-banner ${rec.warn ? 'warn' : ''}`;
+        recEl.textContent = rec.text;
+
+        const curList = document.getElementById('editorCurrentList');
+        curList.innerHTML = currentEx.length ? '' : `<p class="muted-note">No exercises added yet.</p>`;
+        currentEx.forEach((ex, idx) => {
+          const diffClass = ex.diff === 'advanced' ? 'diff-advanced' : ex.diff === 'beginner' ? 'diff-beginner' : 'diff-intermediate';
+          const row = document.createElement('div');
+          row.className = 'lib-item';
+          row.innerHTML = `
+            <div style="min-width:0;">
+              <div style="font-size:13px; font-weight:900; text-transform:uppercase;">${escapeHtml(ex.name)}</div>
+              <div style="display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin-top:2px;">
+                <span class="diff-badge ${diffClass}">${ex.diff}</span>
+                ${renderTags(ex.tags)}
+                <span style="font-family:var(--font-mono); font-size:10px; color:var(--text-muted);">+${ex.xp} XP • ${ex.target}</span>
+              </div>
+            </div>
+            <button class="icon-chip-btn" style="color:var(--sage); border-color:var(--sage);">+ Add</button>
+          `;
+          row.querySelector('button').addEventListener('click', () => {
+            const ids = currentEx.map(e => e.id);
+            if (!ids.includes(ex.id)) {
+              ids.push(ex.id);
+              state.customMenus[dayIdx] = ids;
+              saveState(); renderMenuEditor(); renderQuests();
+              showToast(`Added ${ex.name}`);
+            }
+          });
+          libList.appendChild(row);
+        });
+      }
+      document.getElementById('btnEditMenu').addEventListener('click', openMenuEditor);
+      document.getElementById('closeMenuEditor').addEventListener('click', () => document.getElementById('menuEditorModal').classList.remove('open'));
+      document.getElementById('btnAutofillDay').addEventListener('click', () => {
+        delete state.customMenus[state.selectedDay];
+        saveState(); renderMenuEditor(); renderQuests(); showToast('Day reset to bundle');
+      });
+      document.querySelectorAll('#libFilterRow .preset-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('#libFilterRow .preset-chip').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active'); libFilter = chip.dataset.diff; renderMenuEditor();
+        });
+      });
+
+      // Share Card Export
+      let shareFormat = 'feed';
+      const shareCanvas = document.getElementById('shareCanvas');
+      const shareCtx = shareCanvas.getContext('2d');
+      function drawShareCard() {
+        const W = 1080, H = shareFormat === 'story' ? 1920 : 1350;
+        const off = document.createElement('canvas');
+        off.width = W; off.height = H;
+        const ctx = off.getContext('2d');
+        ctx.fillStyle = '#121212'; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = '#f5a623'; ctx.lineWidth = 10; ctx.strokeRect(48, 48, W - 96, H - 96);
+        ctx.fillStyle = '#f5a623'; ctx.font = 'bold 42px monospace';
+        ctx.fillText('CALISTHENICS RPG LOG', 96, 150);
+        const lvl = Math.floor(state.xp / 200) + 1;
+        ctx.fillStyle = '#ece8df'; ctx.font = 'bold 120px sans-serif';
+        ctx.fillText(`LVL ${lvl}`, 96, 320);
+        ctx.font = 'bold 48px monospace'; ctx.fillStyle = '#6ea87a';
+        ctx.fillText(`STREAK: ${state.streak || 0} DAYS`, 96, 420);
+        ctx.fillStyle = '#ece8df';
+        ctx.fillText(`TOTAL XP: ${state.xp}`, 96, 500);
+        ctx.fillText(`WORKOUTS: ${state.totalWorkouts || 0}`, 96, 580);
+        ctx.fillStyle = '#9e9a91'; ctx.font = 'bold 34px monospace';
+        ctx.fillText(`BUNDLE: ${(state.bundle || 'intermediate').toUpperCase()}`, 96, H - 110);
+
+        shareCanvas.classList.toggle('story-mode', shareFormat === 'story');
+        const pw = shareFormat === 'story' ? 276 : 360;
+        const ph = shareFormat === 'story' ? 490 : 450;
+        shareCanvas.width = pw; shareCanvas.height = ph;
+        shareCtx.clearRect(0, 0, pw, ph);
+        shareCtx.drawImage(off, 0, 0, pw, ph);
+        return off;
+      }
+      document.getElementById('btnOpenShareCard').addEventListener('click', () => {
+        drawShareCard();
+        document.getElementById('shareModal').classList.add('open');
+      });
+      document.getElementById('closeShareModal').addEventListener('click', () => document.getElementById('shareModal').classList.remove('open'));
+      document.getElementById('btnCopyShare').addEventListener('click', () => document.getElementById('shareModal').classList.remove('open'));
+      document.querySelectorAll('.format-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.format-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active'); shareFormat = btn.dataset.fmt; drawShareCard();
+        });
+      });
+      document.getElementById('btnDownloadShare').addEventListener('click', () => {
+        const off = drawShareCard();
+        const a = document.createElement('a');
+        a.href = off.toDataURL('image/png');
+        a.download = `calirpg-${shareFormat}-${todayKey()}.png`;
+        a.click();
+        showToast('PNG downloaded!');
+      });
 
       function renderAll() {
         renderHUD();
         renderQuests();
         renderSkillTree();
+        renderRecords();
         renderHistory();
         renderRestTimer();
         renderHoldDigits(0);
       }
 
       renderAll();
+      if (!state.bundle) openBundleModal(false);
     })();
   </script>
 </body>
