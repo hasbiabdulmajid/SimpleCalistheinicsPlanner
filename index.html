@@ -1561,6 +1561,21 @@
           });
         }
       });
+
+      // Navigation with per-tab scroll memory
+      const tabScrollPos = {};
+      let currentTab = 'quests';
+      function switchTab(tabId) {
+        if (tabId === currentTab) {
+          tabScrollPos[tabId] = 0;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        tabScrollPos[currentTab] = window.scrollY || 0;
+        currentTab = tabId;
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tabId}`));
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+        window.scrollTo(0, tabScrollPos[tabId] || 0);
       }
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
