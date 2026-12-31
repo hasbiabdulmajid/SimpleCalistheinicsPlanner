@@ -767,6 +767,7 @@
         <h3 style="margin:0 0 10px; font-size:15px; font-weight:800;">Data Backup & Management</h3>
         <button class="btn btn-ghost" style="margin-bottom:10px;" id="btnChangeBundle">🎯 Change Training Difficulty</button>
         <button class="btn btn-ghost" style="margin-bottom:10px;" id="btnOpenEquipment">🎒 My Equipment (<span id="equipmentSummary">BW, BAR, DB</span>)</button>
+        <button class="btn btn-ghost" style="margin-bottom:10px;" id="btnTestNotify">🔔 Enable / Test Rest Notification</button>
         <button class="btn btn-amber" style="margin-bottom:10px;" id="btnOpenShareCard">📸 Export Share Card (PNG)</button>
         <button class="btn btn-ghost" style="margin-bottom:10px;" id="btnExportJson">↓ Export JSON Backup</button>
         <button class="btn btn-danger" id="btnWipeData">Wipe All Local Data</button>
@@ -1098,13 +1099,23 @@
         }
         showToast('Rest complete!');
         if ('Notification' in window && Notification.permission === 'granted') {
-          try {
-            new Notification('Rest Complete!', {
-              body: 'Time to start your next calisthenics set.',
-              tag: 'calirpg-rest',
-              renotify: true
+          const opts = {
+            body: 'Time to start your next calisthenics set.',
+            tag: 'calirpg-rest',
+            renotify: true
+          };
+          // Android Chrome requires ServiceWorkerRegistration.showNotification() for background tabs
+          if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+            navigator.serviceWorker.ready.then(reg => {
+              reg.showNotification('Rest Complete!', opts).catch(() => {
+                try { new Notification('Rest Complete!', opts); } catch (e) {}
+              });
+            }).catch(() => {
+              try { new Notification('Rest Complete!', opts); } catch (e) {}
             });
-          } catch (e) {}
+          } else {
+            try { new Notification('Rest Complete!', opts); } catch (e) {}
+          }
         }
       }
 
@@ -1534,34 +1545,22 @@
         showToast('Local data wiped');
       });
 
-      // Navigation
-      let currentTab = 'quests';
-      const tabScrollPositions = {};
-
-      function switchTab(tab) {
-        // If tapping the already active tab, smoothly scroll back to the top
-        if (tab === currentTab) {
-          tabScrollPositions[tab] = 0;
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById('btnTestNotify').addEventListener('click', () => {
+        if (!('Notification' in window)) {
+          showToast('Notifications not supported in this browser');
           return;
         }
-
-        // Save scroll position of the tab we are leaving
-        if (currentTab) {
-          tabScrollPositions[currentTab] = window.scrollY || document.documentElement.scrollTop || 0;
+        if (Notification.permission === 'granted') {
+          notifyRestDone();
+        } else if (Notification.permission === 'denied') {
+          showToast('Blocked — enable notifications in browser site settings');
+        } else {
+          Notification.requestPermission().then(perm => {
+            if (perm === 'granted') notifyRestDone();
+            else showToast('Notification permission denied');
+          });
         }
-        currentTab = tab;
-
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-        document.getElementById(`tab-${tab}`).classList.add('active');
-        document.querySelector(`.nav-btn[data-tab="${tab}"]`).classList.add('active');
-
-        // Restore saved scroll position for the tab we are opening
-        const savedY = tabScrollPositions[tab] || 0;
-        requestAnimationFrame(() => {
-          window.scrollTo({ top: savedY, behavior: 'auto' });
-        });
+      });
       }
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
