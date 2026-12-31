@@ -1004,7 +1004,9 @@
 
       function playBeep(freq = 660, dur = 0.09) {
         try {
-          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const ctx = getAudioCtx();
+          if (!ctx) return;
+          if (ctx.state === 'suspended') ctx.resume();
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.frequency.value = freq;
@@ -1014,6 +1016,39 @@
           osc.start();
           osc.stop(ctx.currentTime + dur);
         } catch (e) {}
+      }
+
+      let sharedAudioCtx = null;
+      function getAudioCtx() {
+        if (!sharedAudioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) sharedAudioCtx = new Ctx();
+        }
+        return sharedAudioCtx;
+      }
+
+      function requestNotifyPermission() {
+        if ('Notification' in window && Notification.permission === 'default') {
+          try { Notification.requestPermission(); } catch (e) {}
+        }
+      }
+
+      function notifyRestDone() {
+        playBeep(920, 0.25);
+        setTimeout(() => playBeep(1040, 0.25), 260);
+        if (navigator.vibrate) {
+          try { navigator.vibrate([200, 100, 200]); } catch (e) {}
+        }
+        showToast('Rest complete!');
+        if ('Notification' in window && Notification.permission === 'granted') {
+          try {
+            new Notification('Rest Complete!', {
+              body: 'Time to start your next calisthenics set.',
+              tag: 'calirpg-rest',
+              renotify: true
+            });
+          } catch (e) {}
+        }
       }
 
       function addXp(amount, label) {
@@ -1251,17 +1286,39 @@
       }
 
       // Timers
-      let restTotal = 90, restLeft = 90, restIv = null;
+      let restTotal = 90, restLeft = 90, restIv = null, restEndTime = null;
       function renderRestTimer() {
-        const m = String(Math.floor(restLeft / 60)).padStart(2, '0');
-        const s = String(restLeft % 60).padStart(2, '0');
+        const m = String(Math.floor(Math.max(0, restLeft) / 60)).padStart(2, '0');
+        const s = String(Math.max(0, restLeft) % 60).padStart(2, '0');
         document.getElementById('restDisplay').textContent = `${m}:${s}`;
       }
+      function finishRestTimer() {
+        clearInterval(restIv);
+        restIv = null;
+        restEndTime = null;
+        restLeft = restTotal;
+        document.getElementById('btnRestToggle').textContent = 'Start';
+        renderRestTimer();
+        notifyRestDone();
+      }
+      function syncRestTimer() {
+        if (!restEndTime) return;
+        const remaining = Math.ceil((restEndTime - Date.now()) / 1000);
+        if (remaining <= 0) {
+          finishRestTimer();
+        } else {
+          restLeft = remaining;
+          renderRestTimer();
+        }
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') syncRestTimer();
+      });
       document.querySelectorAll('#restPresets .preset-chip').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('#restPresets .preset-chip').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
-          clearInterval(restIv); restIv = null;
+          clearInterval(restIv); restIv = null; restEndTime = null;
           document.getElementById('btnRestToggle').textContent = 'Start';
           restTotal = restLeft = parseInt(btn.dataset.sec, 10);
           renderRestTimer();
@@ -1270,21 +1327,19 @@
       document.getElementById('btnRestToggle').addEventListener('click', () => {
         const btn = document.getElementById('btnRestToggle');
         if (restIv) {
-          clearInterval(restIv); restIv = null; btn.textContent = 'Start';
+          syncRestTimer();
+          clearInterval(restIv); restIv = null; restEndTime = null; btn.textContent = 'Start';
         } else {
+          const ctx = getAudioCtx();
+          if (ctx && ctx.state === 'suspended') ctx.resume();
+          requestNotifyPermission();
+          restEndTime = Date.now() + restLeft * 1000;
           btn.textContent = 'Pause';
-          restIv = setInterval(() => {
-            restLeft--;
-            renderRestTimer();
-            if (restLeft <= 0) {
-              clearInterval(restIv); restIv = null; btn.textContent = 'Start';
-              restLeft = restTotal; playBeep(920, 0.25); showToast('Rest complete!');
-            }
-          }, 1000);
+          restIv = setInterval(syncRestTimer, 250);
         }
       });
       document.getElementById('btnRestReset').addEventListener('click', () => {
-        clearInterval(restIv); restIv = null; restLeft = restTotal;
+        clearInterval(restIv); restIv = null; restEndTime = null; restLeft = restTotal;
         document.getElementById('btnRestToggle').textContent = 'Start';
         renderRestTimer();
       });
