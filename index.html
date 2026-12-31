@@ -301,6 +301,29 @@
     .tag-pull { color: #6ea87a; border-color: #467350; }
     .tag-leg { color: #7aa7e0; border-color: #3f6391; }
     .tag-core { color: #d98ad4; border-color: #82497e; }
+    .tag-missing { color: #f39c88; border-color: var(--crimson); background: rgba(201, 90, 70, 0.16); }
+    .card.unavailable { border-color: var(--crimson); opacity: 0.78; }
+    .lib-item.unavailable, .record-row.unavailable { border-color: var(--crimson); opacity: 0.75; }
+    .eq-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .eq-chip.active {
+      border-color: var(--amber);
+      background: rgba(245, 166, 35, 0.12);
+      color: var(--amber);
+    }
     .set-row {
       display: flex;
       align-items: center;
@@ -643,11 +666,11 @@
       <div class="section-header">
         <div>
           <h1 class="section-title">Daily Quests</h1>
-          <p class="section-sub">Bundle: <span id="activeBundleLabel" style="color:var(--amber);font-weight:800;">INTERMEDIATE</span></p>
+          <p class="section-sub">Difficulty: <span id="activeBundleLabel" style="color:var(--amber);font-weight:800;">INTERMEDIATE</span></p>
         </div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button class="icon-chip-btn" id="btnEditMenu" title="Customize today's exercises">✎ Edit Menu</button>
-          <button class="icon-chip-btn" id="btnResetDay" title="Reset today's checkboxes">↺ Reset</button>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button class="icon-chip-btn" id="btnEditMenu" style="border-color:var(--amber-dark); color:var(--amber);">Edit Menu</button>
+          <button class="icon-chip-btn" id="btnResetDay">Reset Day</button>
         </div>
       </div>
 
@@ -732,17 +755,18 @@
       </div>
     </section>
 
-    <!-- TAB 5: HISTORY & DATA -->
+    <!-- TAB 5: SETTINGS & DATA -->
     <section id="tab-history" class="tab-panel">
       <div class="section-header">
         <div>
-          <h1 class="section-title">History & Data</h1>
-          <p class="section-sub">Completed workouts, backups & share cards.</p>
+          <h1 class="section-title">Settings</h1>
+          <p class="section-sub">Preferences, backups, share cards & recent sessions.</p>
         </div>
       </div>
       <div class="card">
         <h3 style="margin:0 0 10px; font-size:15px; font-weight:800;">Data Backup & Management</h3>
-        <button class="btn btn-ghost" style="margin-bottom:10px;" id="btnChangeBundle">🎯 Change Training Bundle</button>
+        <button class="btn btn-ghost" style="margin-bottom:10px;" id="btnChangeBundle">🎯 Change Training Difficulty</button>
+        <button class="btn btn-ghost" style="margin-bottom:10px;" id="btnOpenEquipment">🎒 My Equipment (<span id="equipmentSummary">BW, BAR, DB</span>)</button>
         <button class="btn btn-amber" style="margin-bottom:10px;" id="btnOpenShareCard">📸 Export Share Card (PNG)</button>
         <button class="btn btn-ghost" style="margin-bottom:10px;" id="btnExportJson">↓ Export JSON Backup</button>
         <button class="btn btn-danger" id="btnWipeData">Wipe All Local Data</button>
@@ -774,18 +798,18 @@
         <span>Record</span>
       </button>
       <button class="nav-btn" data-tab="history">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
-        <span>History</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Settings</span>
       </button>
     </div>
   </nav>
 
-  <!-- First-Time Bundle Selection Modal -->
+  <!-- First-Time Training Difficulty Selection Modal -->
   <div class="modal-backdrop" id="bundleModal">
     <div class="modal-sheet">
       <div class="modal-header">
         <div>
-          <h3 class="modal-title">Select Training Bundle</h3>
+          <h3 class="modal-title">Select Training Difficulty</h3>
           <p class="muted-note">Auto-fills your weekly quests. You can edit any day anytime.</p>
         </div>
         <button class="close-btn" id="closeBundleModal" style="display:none;">×</button>
@@ -829,7 +853,7 @@
       <div class="rec-banner" id="editorRecBanner"></div>
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
         <span class="field-label" style="margin:0;">Current Exercises</span>
-        <button class="icon-chip-btn" id="btnAutofillDay">↺ Reset Day to Bundle</button>
+        <button class="icon-chip-btn" id="btnAutofillDay">↺ Reset Day to Difficulty</button>
       </div>
       <div id="editorCurrentList" style="margin-bottom:14px;"></div>
       <span class="field-label">Exercise Library</span>
@@ -840,6 +864,29 @@
         <button class="preset-chip" data-diff="advanced">Advanced</button>
       </div>
       <div id="editorLibraryList" style="max-height:240px; overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- Equipment Selection Modal -->
+  <div class="modal-backdrop" id="equipmentModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">My Equipment</h3>
+          <p class="muted-note">Toggle what you have. Daily menus adjust automatically and unavailable exercises are labeled.</p>
+        </div>
+        <button class="close-btn" id="closeEquipmentModal">×</button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px; margin:12px 0;">
+        <button class="eq-chip active" data-eq="BW" disabled style="opacity:0.85; cursor:default;">✓ BW — Bodyweight (Always Available)</button>
+        <button class="eq-chip" data-eq="BAR">BAR — Pull-up Bar</button>
+        <button class="eq-chip" data-eq="DB">DB — Dumbbells</button>
+        <button class="eq-chip" data-eq="RINGS">RINGS — Gymnastic Rings</button>
+        <button class="eq-chip" data-eq="PAR">PAR — Parallettes / Dip Bars</button>
+        <button class="eq-chip" data-eq="BAND">BAND — Resistance Bands</button>
+        <button class="eq-chip" data-eq="WEIGHT">WEIGHT — Weight Vest / Dip Belt</button>
+      </div>
+      <button class="btn btn-amber" id="btnSaveEquipment">Save Equipment & Adjust Menu</button>
     </div>
   </div>
 
@@ -940,7 +987,16 @@
         { id: 'lib_tfl', name: 'Tuck Front Lever Holds', target: '4 × 8–15s', eq: ['BAR'], tags: ['PULL', 'CORE'], sets: 4, defaultVal: '10s', xp: 25, diff: 'advanced', cat: 'static', isStatic: true, isCore: true },
         { id: 'lib_adv_fl', name: 'Advanced Tuck Front Lever', target: '3 × 8–12s', eq: ['BAR'], tags: ['PULL', 'CORE'], sets: 3, defaultVal: '8s', xp: 30, diff: 'advanced', cat: 'static', isStatic: true, isCore: true },
         { id: 'lib_dfneg', name: 'Dragon Flag Negatives', target: '3 × 4–6 reps', eq: ['BW'], tags: ['CORE'], sets: 3, defaultVal: '5 reps', xp: 25, diff: 'advanced', cat: 'core', isStatic: false, isCore: true },
-        { id: 'lib_elev_pike', name: 'Elevated Pike Push-ups', target: '3 × 6–8', eq: ['BW'], tags: ['PUSH'], sets: 3, defaultVal: '6 reps', xp: 25, diff: 'advanced', cat: 'dynamic', isStatic: false, isCore: false }
+        { id: 'lib_elev_pike', name: 'Elevated Pike Push-ups', target: '3 × 6–8', eq: ['BW'], tags: ['PUSH'], sets: 3, defaultVal: '6 reps', xp: 25, diff: 'advanced', cat: 'dynamic', isStatic: false, isCore: false },
+        { id: 'lib_band_pull', name: 'Band-Assisted Pull-ups', target: '3 × 8–12', eq: ['BAR', 'BAND'], tags: ['PULL'], sets: 3, defaultVal: '10 reps', xp: 10, diff: 'beginner', cat: 'dynamic', isStatic: false, isCore: false },
+        { id: 'lib_ring_row', name: 'Ring Rows', target: '3 × 10–15', eq: ['RINGS'], tags: ['PULL'], sets: 3, defaultVal: '12 reps', xp: 10, diff: 'beginner', cat: 'dynamic', isStatic: false, isCore: false },
+        { id: 'lib_par_dips', name: 'Parallel Bar Dips', target: '3 × 8–12', eq: ['PAR'], tags: ['PUSH'], sets: 3, defaultVal: '10 reps', xp: 15, diff: 'intermediate', cat: 'dynamic', isStatic: false, isCore: false },
+        { id: 'lib_ring_supp', name: 'Ring Support Hold', target: '3 × 20–30s', eq: ['RINGS'], tags: ['PUSH', 'CORE'], sets: 3, defaultVal: '25s', xp: 15, diff: 'intermediate', cat: 'static', isStatic: true, isCore: true },
+        { id: 'lib_ring_push', name: 'Ring Push-ups', target: '3 × 8–12', eq: ['RINGS'], tags: ['PUSH', 'CORE'], sets: 3, defaultVal: '10 reps', xp: 20, diff: 'intermediate', cat: 'dynamic', isStatic: false, isCore: false },
+        { id: 'lib_tuck_pl', name: 'Tuck Planche Hold', target: '4 × 8–15s', eq: ['PAR', 'BW'], tags: ['PUSH', 'CORE'], sets: 4, defaultVal: '10s', xp: 25, diff: 'advanced', cat: 'static', isStatic: true, isCore: true },
+        { id: 'lib_w_pull', name: 'Weighted Pull-ups', target: '4 × 5–8', eq: ['BAR', 'WEIGHT'], tags: ['PULL'], sets: 4, defaultVal: '6 reps', xp: 30, diff: 'advanced', cat: 'dynamic', isStatic: false, isCore: false },
+        { id: 'lib_w_dips', name: 'Weighted Dips', target: '4 × 6–10', eq: ['PAR', 'WEIGHT'], tags: ['PUSH'], sets: 4, defaultVal: '8 reps', xp: 30, diff: 'advanced', cat: 'dynamic', isStatic: false, isCore: false },
+        { id: 'lib_ring_mu', name: 'Ring Muscle-Up Transition', target: '3 × 3–5', eq: ['RINGS'], tags: ['PUSH', 'PULL'], sets: 3, defaultVal: '4 reps', xp: 30, diff: 'advanced', cat: 'explosive', isStatic: false, isCore: false }
       ];
 
       function renderTags(tags) {
@@ -963,6 +1019,7 @@
           lastWorkoutDate: null,
           totalWorkouts: 0,
           bundle: null,
+          equipment: ['BW', 'BAR', 'DB'],
           customMenus: {},
           exerciseRecords: {},
           selectedDay: new Date().getDay(),
@@ -1078,8 +1135,38 @@
 
       function getExercisesForDay(dayIndex) {
         const customIds = state.customMenus && state.customMenus[dayIndex];
-        const ids = Array.isArray(customIds) ? customIds : getBundleDayIds(state.bundle || 'intermediate', dayIndex);
-        return ids.map(id => EXERCISE_LIBRARY.find(e => e.id === id)).filter(Boolean);
+        const hasCustom = Array.isArray(customIds);
+        const ids = hasCustom ? customIds : getBundleDayIds(state.bundle || 'intermediate', dayIndex);
+        const list = ids.map(id => EXERCISE_LIBRARY.find(e => e.id === id)).filter(Boolean);
+        return hasCustom ? list : list.filter(hasEquipmentFor);
+      }
+
+      function getUserEquipment() {
+        const eq = Array.isArray(state.equipment) ? state.equipment : ['BW', 'BAR', 'DB'];
+        return eq.includes('BW') ? eq : ['BW', ...eq];
+      }
+
+      function getMissingEquipment(ex) {
+        const owned = getUserEquipment();
+        const req = ex.eq || ['BW'];
+        // If exercise supports BW or any owned equipment, it's doable
+        if (req.some(item => owned.includes(item))) return [];
+        return req;
+      }
+
+      function hasEquipmentFor(ex) {
+        return getMissingEquipment(ex).length === 0;
+      }
+
+      function renderEquipmentBadge(ex) {
+        const missing = getMissingEquipment(ex);
+        if (!missing.length) return '';
+        return `<span class="tag tag-missing">NEEDS ${missing.join(' / ')}</span>`;
+      }
+
+      function updateEquipmentSummary() {
+        const el = document.getElementById('equipmentSummary');
+        if (el) el.textContent = getUserEquipment().join(', ');
       }
 
       function getBalanceRecommendation(exercises) {
@@ -1148,7 +1235,8 @@
         list.innerHTML = '';
         dayExercises.forEach(ex => {
           const card = document.createElement('div');
-          card.className = 'card';
+          const missingEq = getMissingEquipment(ex);
+          card.className = missingEq.length ? 'card unavailable' : 'card';
           const diffClass = ex.diff === 'advanced' ? 'diff-advanced' : ex.diff === 'beginner' ? 'diff-beginner' : 'diff-intermediate';
           card.innerHTML = `
             <div class="ex-header">
@@ -1159,6 +1247,7 @@
                   <span class="diff-badge ${diffClass}">${ex.diff}</span>
                   ${renderTags(ex.tags)}
                   ${ex.eq.map(e => `<span class="tag">${e}</span>`).join('')}
+                  ${renderEquipmentBadge(ex)}
                 </div>
               </div>
               <div class="ex-quick-btns">
@@ -1385,14 +1474,16 @@
         const records = state.exerciseRecords || {};
         list.innerHTML = EXERCISE_LIBRARY.filter(e => recFilter === 'all' || e.diff === recFilter).map(ex => {
           const rec = records[ex.name];
+          const missingEq = getMissingEquipment(ex);
           const diffClass = ex.diff === 'advanced' ? 'diff-advanced' : ex.diff === 'beginner' ? 'diff-beginner' : 'diff-intermediate';
           return `
-            <div class="record-row">
+            <div class="record-row ${missingEq.length ? 'unavailable' : ''}">
               <div style="min-width:0;">
                 <div style="font-size:14px; font-weight:900; text-transform:uppercase;">${escapeHtml(ex.name)}</div>
                 <div style="display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin-top:3px;">
                   <span class="diff-badge ${diffClass}">${ex.diff}</span>
                   ${renderTags(ex.tags)}
+                  ${renderEquipmentBadge(ex)}
                   <span style="font-family:var(--font-mono); font-size:10px; color:var(--text-muted);">${rec ? `Updated ${escapeHtml(rec.date)}` : 'No PR logged yet'}</span>
                 </div>
               </div>
@@ -1486,12 +1577,18 @@
       document.getElementById('closeBundleModal').addEventListener('click', () => document.getElementById('bundleModal').classList.remove('open'));
       document.querySelectorAll('.bundle-card').forEach(card => {
         card.addEventListener('click', () => {
+          const isFirstTime = !state.bundle;
           state.bundle = card.dataset.bundle;
           state.customMenus = {};
           saveState();
           document.getElementById('bundleModal').classList.remove('open');
           renderQuests();
-          showToast(`${state.bundle.toUpperCase()} bundle active!`);
+          if (isFirstTime) {
+            openEquipmentModal();
+            showToast(`${state.bundle.toUpperCase()} selected — confirm your equipment`);
+          } else {
+            showToast(`${state.bundle.toUpperCase()} difficulty activated!`);
+          }
         });
       });
 
@@ -1514,15 +1611,45 @@
         const curList = document.getElementById('editorCurrentList');
         curList.innerHTML = currentEx.length ? '' : `<p class="muted-note">No exercises added yet.</p>`;
         currentEx.forEach((ex, idx) => {
+          const missingEq = getMissingEquipment(ex);
           const diffClass = ex.diff === 'advanced' ? 'diff-advanced' : ex.diff === 'beginner' ? 'diff-beginner' : 'diff-intermediate';
           const row = document.createElement('div');
-          row.className = 'lib-item';
+          row.className = `lib-item ${missingEq.length ? 'unavailable' : ''}`;
           row.innerHTML = `
             <div style="min-width:0;">
               <div style="font-size:13px; font-weight:900; text-transform:uppercase;">${escapeHtml(ex.name)}</div>
               <div style="display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin-top:2px;">
                 <span class="diff-badge ${diffClass}">${ex.diff}</span>
                 ${renderTags(ex.tags)}
+                ${renderEquipmentBadge(ex)}
+                <span style="font-family:var(--font-mono); font-size:10px; color:var(--text-muted);">+${ex.xp} XP • ${ex.target}</span>
+              </div>
+            </div>
+            <button class="icon-chip-btn" style="color:#f39c88; border-color:var(--crimson);">Remove</button>
+          `;
+          row.querySelector('button').addEventListener('click', () => {
+            const ids = currentEx.map(e => e.id);
+            ids.splice(idx, 1);
+            state.customMenus[dayIdx] = ids;
+            saveState(); renderMenuEditor(); renderQuests();
+          });
+          curList.appendChild(row);
+        });
+
+        const libList = document.getElementById('editorLibraryList');
+        libList.innerHTML = '';
+        EXERCISE_LIBRARY.filter(ex => libFilter === 'all' || ex.diff === libFilter).forEach(ex => {
+          const missingEq = getMissingEquipment(ex);
+          const diffClass = ex.diff === 'advanced' ? 'diff-advanced' : ex.diff === 'beginner' ? 'diff-beginner' : 'diff-intermediate';
+          const row = document.createElement('div');
+          row.className = `lib-item ${missingEq.length ? 'unavailable' : ''}`;
+          row.innerHTML = `
+            <div style="min-width:0;">
+              <div style="font-size:13px; font-weight:900; text-transform:uppercase;">${escapeHtml(ex.name)}</div>
+              <div style="display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin-top:2px;">
+                <span class="diff-badge ${diffClass}">${ex.diff}</span>
+                ${renderTags(ex.tags)}
+                ${renderEquipmentBadge(ex)}
                 <span style="font-family:var(--font-mono); font-size:10px; color:var(--text-muted);">+${ex.xp} XP • ${ex.target}</span>
               </div>
             </div>
@@ -1544,7 +1671,7 @@
       document.getElementById('closeMenuEditor').addEventListener('click', () => document.getElementById('menuEditorModal').classList.remove('open'));
       document.getElementById('btnAutofillDay').addEventListener('click', () => {
         delete state.customMenus[state.selectedDay];
-        saveState(); renderMenuEditor(); renderQuests(); showToast('Day reset to bundle');
+        saveState(); renderMenuEditor(); renderQuests(); showToast('Day reset to difficulty');
       });
       document.querySelectorAll('#libFilterRow .preset-chip').forEach(chip => {
         chip.addEventListener('click', () => {
@@ -1575,7 +1702,7 @@
         ctx.fillText(`TOTAL XP: ${state.xp}`, 96, 500);
         ctx.fillText(`WORKOUTS: ${state.totalWorkouts || 0}`, 96, 580);
         ctx.fillStyle = '#9e9a91'; ctx.font = 'bold 34px monospace';
-        ctx.fillText(`BUNDLE: ${(state.bundle || 'intermediate').toUpperCase()}`, 96, H - 110);
+        ctx.fillText(`DIFFICULTY: ${(state.bundle || 'intermediate').toUpperCase()}`, 96, H - 110);
 
         shareCanvas.classList.toggle('story-mode', shareFormat === 'story');
         const pw = shareFormat === 'story' ? 276 : 360;
@@ -1606,7 +1733,52 @@
         showToast('PNG downloaded!');
       });
 
+      // Equipment Modal
+      const EQUIPMENT_LABELS = {
+        BAR: 'BAR — Pull-up Bar',
+        DB: 'DB — Dumbbells',
+        RINGS: 'RINGS — Gymnastic Rings',
+        PAR: 'PAR — Parallettes / Dip Bars',
+        BAND: 'BAND — Resistance Bands',
+        WEIGHT: 'WEIGHT — Weight Vest / Dip Belt'
+      };
+      function openEquipmentModal() {
+        const owned = getUserEquipment();
+        document.querySelectorAll('#equipmentModal .eq-chip').forEach(btn => {
+          const code = btn.dataset.eq;
+          if (code === 'BW') return;
+          btn.classList.toggle('active', owned.includes(code));
+          btn.textContent = (owned.includes(code) ? '✓ ' : '+ ') + (EQUIPMENT_LABELS[code] || code);
+        });
+        document.getElementById('equipmentModal').classList.add('open');
+      }
+      document.getElementById('btnOpenEquipment').addEventListener('click', openEquipmentModal);
+      document.getElementById('closeEquipmentModal').addEventListener('click', () => document.getElementById('equipmentModal').classList.remove('open'));
+      document.querySelectorAll('#equipmentModal .eq-chip').forEach(btn => {
+        if (btn.dataset.eq === 'BW') return;
+        btn.addEventListener('click', () => {
+          btn.classList.toggle('active');
+          const isOn = btn.classList.contains('active');
+          const code = btn.dataset.eq;
+          btn.textContent = (isOn ? '✓ ' : '+ ') + (EQUIPMENT_LABELS[code] || code);
+        });
+      });
+      document.getElementById('btnSaveEquipment').addEventListener('click', () => {
+        const selected = ['BW'];
+        document.querySelectorAll('#equipmentModal .eq-chip.active').forEach(btn => {
+          if (btn.dataset.eq && btn.dataset.eq !== 'BW') selected.push(btn.dataset.eq);
+        });
+        state.equipment = selected;
+        saveState();
+        document.getElementById('equipmentModal').classList.remove('open');
+        updateEquipmentSummary();
+        renderQuests();
+        renderRecords();
+        showToast(`Equipment saved: ${selected.join(', ')}`);
+      });
+
       function renderAll() {
+        updateEquipmentSummary();
         renderHUD();
         renderQuests();
         renderSkillTree();
