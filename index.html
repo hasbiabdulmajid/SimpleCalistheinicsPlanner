@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#141414" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="CaliRPG" />
-  <title>Calisthenics RPG Tracker — Field Manual</title>
+  <meta name="apple-mobile-web-app-title" content="Body Forge" />
+  <title>Body Forge — Calisthenics RPG Field Manual</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='22' fill='%23141414'/%3E%3Crect x='14' y='24' width='100' height='10' rx='5' fill='%23f5a623'/%3E%3Ccircle cx='64' cy='50' r='11' fill='%23ece8df'/%3E%3Cpath d='M36 30L50 62L64 62L78 62L92 30' fill='none' stroke='%23ece8df' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M52 62L46 106M76 62L82 106' fill='none' stroke='%23ece8df' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='22' fill='%23141414'/%3E%3Crect x='14' y='24' width='100' height='10' rx='5' fill='%23f5a623'/%3E%3Ccircle cx='64' cy='50' r='11' fill='%23ece8df'/%3E%3Cpath d='M36 30L50 62L64 62L78 62L92 30' fill='none' stroke='%23ece8df' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M52 62L46 106M76 62L82 106' fill='none' stroke='%23ece8df' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Calisthenics%20RPG%20Tracker%22%2C%22short_name%22%3A%22CaliRPG%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23141414%22%2C%22theme_color%22%3A%22%23141414%22%7D" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Body%20Forge%22%2C%22short_name%22%3A%22Body%20Forge%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23141414%22%2C%22theme_color%22%3A%22%23141414%22%7D" />
   <style>
     :root {
       --bg: #121212;
@@ -70,6 +70,19 @@
       font-weight: 800;
       margin-bottom: 4px;
     }
+    .rank-trigger {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 4px;
+      margin-left: -4px;
+      border-radius: 4px;
+      transition: background-color 0.15s ease;
+    }
+    .rank-trigger:active {
+      background: rgba(245, 166, 35, 0.16);
+    }
     .xp-track {
       width: 100%;
       height: 8px;
@@ -95,13 +108,45 @@
       color: var(--amber);
       white-space: nowrap;
     }
+    .coin-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 900;
+      padding: 6px 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--amber-dark);
+      border-radius: 6px;
+      color: var(--amber);
+      white-space: nowrap;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .coin-pill:active { transform: scale(0.96); }
+    .shop-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .shop-item.active-theme { border-color: var(--amber); }
+    .theme-swatch {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
 
-    /* Main Shell */
     .app-shell {
-      width: 100%;
       max-width: 720px;
       margin: 0 auto;
-      padding: calc(env(safe-area-inset-top, 0px) + 68px) 12px calc(env(safe-area-inset-bottom, 0px) + 84px);
+      padding: calc(env(safe-area-inset-top, 0px) + 66px) 14px calc(env(safe-area-inset-bottom, 0px) + 84px);
     }
 
     .tab-panel { display: none; }
@@ -165,8 +210,8 @@
       gap: 6px;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
-      padding-bottom: 6px;
-      margin-bottom: 10px;
+      padding: 6px 6px 8px;
+      margin: -2px -6px 10px;
       scrollbar-width: none;
     }
     .day-strip::-webkit-scrollbar { display: none; }
@@ -649,11 +694,12 @@
     <div class="hud-inner">
       <div class="hud-xp-wrap">
         <div class="hud-top-row">
-          <span id="hudLevel">LVL 1</span>
+          <span id="hudLevel" class="rank-trigger" role="button" tabindex="0" title="View Cultivation Ranks">LVL 1</span>
           <span id="hudXpText">0 / 200 XP</span>
         </div>
         <div class="xp-track"><div class="xp-fill" id="hudXpFill"></div></div>
       </div>
+      <button class="coin-pill" id="hudCoins" type="button" title="Open Shop">🪙 0</button>
       <div class="streak-pill" id="hudStreak">🔥 0d</div>
     </div>
   </header>
@@ -770,6 +816,8 @@
         <button class="btn btn-ghost" style="margin-bottom:10px;" id="btnTestNotify">🔔 Enable / Test Rest Notification</button>
         <button class="btn btn-amber" style="margin-bottom:10px;" id="btnOpenShareCard">📸 Export Share Card (PNG)</button>
         <button class="btn btn-ghost" style="margin-bottom:10px;" id="btnExportJson">↓ Export JSON Backup</button>
+        <button class="btn btn-ghost" style="margin-bottom:10px;" id="btnImportJson">↑ Import JSON Backup</button>
+        <input type="file" id="importJsonInput" accept="application/json,.json" style="display:none;" />
         <button class="btn btn-danger" id="btnWipeData">Wipe All Local Data</button>
       </div>
       <div class="card">
@@ -915,6 +963,41 @@
     </div>
   </div>
 
+  <!-- Cultivation Ranks Modal -->
+  <div class="modal-backdrop" id="ranksModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">Cultivation Ranks</h3>
+          <p class="muted-note">Your Body Tempering progression stages.</p>
+        </div>
+        <button class="close-btn" id="closeRanksModal">×</button>
+      </div>
+      <div id="ranksList" style="display:flex; flex-direction:column; gap:8px; margin-top:8px;"></div>
+    </div>
+  </div>
+
+  <!-- Shop Modal -->
+  <div class="modal-backdrop" id="shopModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">Spirit Coin Shop</h3>
+          <p class="muted-note">Earn coins from sets (+10) & quests (+50, Boss +100).</p>
+        </div>
+        <button class="close-btn" id="closeShopModal">×</button>
+      </div>
+      <div class="rec-banner" style="display:flex; justify-content:space-between; align-items:center;">
+        <span>Balance: <strong id="shopBalance" style="color:var(--amber);">0</strong> 🪙</span>
+        <span id="shopInventory" style="color:var(--sage);"></span>
+      </div>
+      <span class="field-label">Consumables</span>
+      <div id="shopConsumables"></div>
+      <span class="field-label">UI Accent Themes</span>
+      <div id="shopThemes"></div>
+    </div>
+  </div>
+
   <script>
     (function () {
       const STORAGE_KEY = 'calirpg_state_v1';
@@ -1016,6 +1099,12 @@
       function defaultState() {
         return {
           xp: 0,
+          coins: 0,
+          coinsResetToZero: true,
+          streakFreezes: 0,
+          xpBoostActive: false,
+          unlockedThemes: ['amber'],
+          activeTheme: 'amber',
           streak: 0,
           lastWorkoutDate: null,
           totalWorkouts: 0,
@@ -1104,7 +1193,6 @@
             tag: 'calirpg-rest',
             renotify: true
           };
-          // Android Chrome requires ServiceWorkerRegistration.showNotification() for background tabs
           if (navigator.serviceWorker && navigator.serviceWorker.ready) {
             navigator.serviceWorker.ready.then(reg => {
               reg.showNotification('Rest Complete!', opts).catch(() => {
@@ -1125,12 +1213,31 @@
         if (label && amount > 0) showToast(`+${amount} XP • ${label}`);
       }
 
+      const CULTIVATION_RANKS = [
+        { min: 15, title: 'Vajra Immortal Body' },
+        { min: 13, title: 'Indestructible Golden Body' },
+        { min: 11, title: 'Diamond Body' },
+        { min: 9, title: 'Iron Body' },
+        { min: 7, title: 'Bronze Body' },
+        { min: 5, title: 'Tendon Awakening' },
+        { min: 3, title: 'Skin Tempering' },
+        { min: 1, title: 'Mortal Vessel' }
+      ];
+
+      function getRankTitle(level) {
+        const found = CULTIVATION_RANKS.find(r => level >= r.min);
+        return found ? found.title : 'Mortal Vessel';
+      }
+
       function renderHUD() {
         const level = Math.floor(state.xp / 200) + 1;
         const cur = state.xp % 200;
-        document.getElementById('hudLevel').textContent = `LVL ${level}`;
+        const rank = getRankTitle(level);
+        document.getElementById('hudLevel').textContent = `LVL ${level} • ${rank}`;
         document.getElementById('hudXpText').textContent = `${cur} / 200 XP`;
         document.getElementById('hudXpFill').style.width = `${(cur / 200) * 100}%`;
+        const coinsEl = document.getElementById('hudCoins');
+        if (coinsEl) coinsEl.textContent = `🪙 ${state.coins || 0}`;
         document.getElementById('hudStreak').textContent = `🔥 ${state.streak || 0}d`;
       }
 
@@ -1160,7 +1267,6 @@
       function getMissingEquipment(ex) {
         const owned = getUserEquipment();
         const req = ex.eq || ['BW'];
-        // If exercise supports BW or any owned equipment, it's doable
         if (req.some(item => owned.includes(item))) return [];
         return req;
       }
@@ -1303,9 +1409,11 @@
                   diff: ex.diff
                 };
                 playBeep(760, 0.08);
-                addXp(ex.xp, `Set ${i + 1} logged`);
+                state.coins = (state.coins || 0) + 10;
+                addXp(ex.xp, `Set ${i + 1} logged • +10 🪙`);
                 renderRecords();
               } else {
+                state.coins = Math.max(0, (state.coins || 0) - 10);
                 addXp(-ex.xp);
               }
               saveState();
@@ -1338,8 +1446,13 @@
           state.lastWorkoutDate = today;
         }
         state.totalWorkouts = (state.totalWorkouts || 0) + 1;
-        state.history.unshift({ name: activePlan.name, date: new Date().toLocaleDateString(), xp: activePlan.bonusXp });
-        addXp(activePlan.bonusXp, 'Quest Complete!');
+        const isBoosted = !!state.xpBoostActive;
+        const earnedXp = isBoosted ? activePlan.bonusXp * 2 : activePlan.bonusXp;
+        if (isBoosted) state.xpBoostActive = false;
+        const coinBonus = activePlan.type === 'boss' ? 100 : 50;
+        state.coins = (state.coins || 0) + coinBonus;
+        state.history.unshift({ name: activePlan.name, date: new Date().toLocaleDateString(), xp: earnedXp });
+        addXp(earnedXp, isBoosted ? `2× XP Quest Complete! +${coinBonus} 🪙` : `Quest Complete! +${coinBonus} 🪙`);
         playBeep(880, 0.16);
         saveState();
         renderQuests();
@@ -1534,9 +1647,34 @@
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = `calirpg-backup-${todayKey()}.json`;
+        a.download = `body-forge-backup-${todayKey()}.json`;
         a.click();
       });
+
+      const importJsonInput = document.getElementById('importJsonInput');
+      document.getElementById('btnImportJson').addEventListener('click', () => {
+        importJsonInput.value = '';
+        importJsonInput.click();
+      });
+      importJsonInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (!parsed || typeof parsed !== 'object') throw new Error('Invalid backup format');
+            state = Object.assign(defaultState(), parsed);
+            saveState();
+            renderAll();
+            showToast('Backup restored successfully!');
+          } catch (err) {
+            showToast('Invalid JSON backup file');
+          }
+        };
+        reader.readAsText(file);
+      });
+
       document.getElementById('btnWipeData').addEventListener('click', () => {
         localStorage.removeItem(STORAGE_KEY);
         state = defaultState();
@@ -1579,6 +1717,201 @@
       }
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Swipe Left / Right between tabs
+      const TAB_ORDER = ['quests', 'skills', 'timers', 'records', 'history'];
+      let touchStartX = 0, touchStartY = 0, touchIgnore = false;
+      const appShell = document.querySelector('.app-shell');
+      appShell.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        const t = e.target;
+        if (t.closest('input, textarea, select, .day-strip, .preset-row, .modal-backdrop')) {
+          touchIgnore = true;
+          return;
+        }
+        touchIgnore = false;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      appShell.addEventListener('touchend', (e) => {
+        if (touchIgnore || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          const idx = TAB_ORDER.indexOf(currentTab);
+          if (dx < 0) {
+            switchTab(TAB_ORDER[(idx + 1) % TAB_ORDER.length]);
+          } else {
+            switchTab(TAB_ORDER[(idx - 1 + TAB_ORDER.length) % TAB_ORDER.length]);
+          }
+        }
+      }, { passive: true });
+
+      // Cultivation Ranks Modal
+      function openRanksModal() {
+        const level = Math.floor(state.xp / 200) + 1;
+        const currentTitle = getRankTitle(level);
+        const ascending = [...CULTIVATION_RANKS].reverse();
+        const list = document.getElementById('ranksList');
+        list.innerHTML = ascending.map((r, i) => {
+          const next = ascending[i + 1];
+          const rangeText = next ? `LVL ${r.min}–${next.min - 1}` : `LVL ${r.min}+`;
+          const isCurrent = r.title === currentTitle;
+          const isUnlocked = level >= r.min;
+          return `
+            <div class="record-row" style="margin-bottom:0; ${isCurrent ? 'border-color:var(--amber); background:rgba(245,166,35,0.1);' : isUnlocked ? 'border-color:var(--sage);' : 'opacity:0.65;'}">
+              <div style="min-width:0;">
+                <div style="font-size:14px; font-weight:900; text-transform:uppercase; color:${isCurrent ? 'var(--amber)' : isUnlocked ? 'var(--text)' : 'var(--text-muted)'};">
+                  ${i + 1}. ${escapeHtml(r.title)}
+                </div>
+                <div style="font-family:var(--font-mono); font-size:10px; color:var(--text-muted); margin-top:2px;">${rangeText}</div>
+              </div>
+              <span class="diff-badge" style="${isCurrent ? 'color:var(--amber);border-color:var(--amber);' : isUnlocked ? 'color:var(--sage);border-color:var(--sage);' : 'color:var(--text-dim);'}">
+                ${isCurrent ? 'CURRENT' : isUnlocked ? 'REACHED' : 'LOCKED'}
+              </span>
+            </div>
+          `;
+        }).join('');
+        document.getElementById('ranksModal').classList.add('open');
+      }
+      document.getElementById('hudLevel').addEventListener('click', openRanksModal);
+      document.getElementById('closeRanksModal').addEventListener('click', () => document.getElementById('ranksModal').classList.remove('open'));
+      document.getElementById('ranksModal').addEventListener('click', (e) => {
+        if (!e.target.closest('.modal-sheet')) document.getElementById('ranksModal').classList.remove('open');
+      });
+
+      // Shop & Themes
+      const ACCENT_THEMES = [
+        { id: 'amber', name: 'Hazard Amber', color: '#f5a623', dark: '#9c6812', bg: '#121212', card: '#1b1b1b', input: '#232323', border: '#2e2e2e', borderStrong: '#454545', price: 0 },
+        { id: 'jade', name: 'Jade Cultivation', color: '#4ecdc4', dark: '#1e6e68', bg: '#0c1616', card: '#132222', input: '#192d2c', border: '#234140', borderStrong: '#346361', price: 150 },
+        { id: 'crimson', name: 'Crimson Iron', color: '#e85d4f', dark: '#8f2920', bg: '#180d0d', card: '#241414', input: '#2f1a1a', border: '#472525', borderStrong: '#693434', price: 150 },
+        { id: 'cobalt', name: 'Cobalt Steel', color: '#5b9df9', dark: '#244f94', bg: '#0d131d', card: '#141d2b', input: '#1b2638', border: '#273852', borderStrong: '#395278', price: 150 },
+        { id: 'mono', name: 'Stealth Mono', color: '#e5e2dc', dark: '#6d6a64', bg: '#0a0a0a', card: '#141414', input: '#1e1e1e', border: '#2c2c2c', borderStrong: '#484848', price: 200 }
+      ];
+
+      function applyTheme(themeId) {
+        const theme = ACCENT_THEMES.find(t => t.id === themeId) || ACCENT_THEMES[0];
+        const r = document.documentElement.style;
+        r.setProperty('--amber', theme.color);
+        r.setProperty('--amber-dark', theme.dark);
+        r.setProperty('--bg', theme.bg);
+        r.setProperty('--bg-card', theme.card);
+        r.setProperty('--bg-input', theme.input);
+        r.setProperty('--border', theme.border);
+        r.setProperty('--border-strong', theme.borderStrong);
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', theme.bg);
+      }
+
+      let previewThemeId = null;
+
+      function closeShopModal() {
+        previewThemeId = null;
+        applyTheme(state.activeTheme || 'amber');
+        document.getElementById('shopModal').classList.remove('open');
+      }
+
+      function renderShop() {
+        document.getElementById('shopBalance').textContent = state.coins || 0;
+        const invParts = [];
+        if (state.streakFreezes > 0) invParts.push(`❄️ ${state.streakFreezes} Freeze`);
+        if (state.xpBoostActive) invParts.push('⚡ 2× XP Ready');
+        document.getElementById('shopInventory').textContent = invParts.join(' • ');
+
+        const consEl = document.getElementById('shopConsumables');
+        consEl.innerHTML = `
+          <div class="shop-item">
+            <div>
+              <div style="font-size:14px; font-weight:900;">❄️ Streak Freeze</div>
+              <div class="muted-note" style="font-size:11px;">Owned: ${state.streakFreezes || 0} • Protects your streak on rest days.</div>
+            </div>
+            <button class="icon-chip-btn" id="buyFreeze" style="border-color:var(--amber); color:var(--amber);">120 🪙</button>
+          </div>
+          <div class="shop-item">
+            <div>
+              <div style="font-size:14px; font-weight:900;">⚡ 2× XP Elixir</div>
+              <div class="muted-note" style="font-size:11px;">${state.xpBoostActive ? 'Active for your next completed quest!' : 'Double XP on your next Daily Quest.'}</div>
+            </div>
+            <button class="icon-chip-btn" id="buyBoost" ${state.xpBoostActive ? 'disabled style="opacity:0.5;"' : 'style="border-color:var(--amber); color:var(--amber);"'}>${state.xpBoostActive ? 'ACTIVE' : '80 🪙'}</button>
+          </div>
+        `;
+        document.getElementById('buyFreeze').addEventListener('click', () => {
+          if ((state.coins || 0) < 120) return showToast('Not enough Spirit Coins');
+          state.coins -= 120;
+          state.streakFreezes = (state.streakFreezes || 0) + 1;
+          saveState(); renderHUD(); renderShop(); showToast('Purchased Streak Freeze!');
+        });
+        const boostBtn = document.getElementById('buyBoost');
+        if (!state.xpBoostActive) {
+          boostBtn.addEventListener('click', () => {
+            if ((state.coins || 0) < 80) return showToast('Not enough Spirit Coins');
+            state.coins -= 80;
+            state.xpBoostActive = true;
+            saveState(); renderHUD(); renderShop(); showToast('2× XP Elixir activated!');
+          });
+        }
+
+        const owned = Array.isArray(state.unlockedThemes) ? state.unlockedThemes : ['amber'];
+        const themesEl = document.getElementById('shopThemes');
+        themesEl.innerHTML = ACCENT_THEMES.map(t => {
+          const isOwned = owned.includes(t.id) || t.price === 0;
+          const isActive = (state.activeTheme || 'amber') === t.id;
+          const isPreview = previewThemeId === t.id && !isActive;
+          const isHighlighted = previewThemeId ? previewThemeId === t.id : isActive;
+          return `
+            <div class="shop-item ${isHighlighted ? 'active-theme' : ''}" data-preview-theme="${t.id}" style="cursor:pointer;">
+              <div>
+                <div style="font-size:14px; font-weight:900;">
+                  <span class="theme-swatch" style="background:${t.color};"></span>${escapeHtml(t.name)}
+                  ${isPreview ? '<span class="tag" style="margin-left:6px; color:var(--amber); border-color:var(--amber-dark);">PREVIEW</span>' : ''}
+                </div>
+              </div>
+              <button class="icon-chip-btn" data-theme="${t.id}" style="${isActive ? 'color:var(--sage);border-color:var(--sage);' : 'color:var(--amber);border-color:var(--amber);'}">
+                ${isActive ? 'EQUIPPED' : isOwned ? 'EQUIP' : `${t.price} 🪙`}
+              </button>
+            </div>
+          `;
+        }).join('');
+        themesEl.querySelectorAll('[data-preview-theme]').forEach(row => {
+          row.addEventListener('click', (e) => {
+            if (e.target.closest('[data-theme]')) return;
+            const id = row.dataset.previewTheme;
+            previewThemeId = id;
+            applyTheme(id);
+            renderShop();
+          });
+        });
+        themesEl.querySelectorAll('[data-theme]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const theme = ACCENT_THEMES.find(t => t.id === btn.dataset.theme);
+            if (!theme) return;
+            const list = Array.isArray(state.unlockedThemes) ? state.unlockedThemes : ['amber'];
+            if (!list.includes(theme.id) && theme.price > 0) {
+              if ((state.coins || 0) < theme.price) return showToast('Not enough Spirit Coins');
+              state.coins -= theme.price;
+              list.push(theme.id);
+              state.unlockedThemes = list;
+              showToast(`Unlocked ${theme.name}!`);
+            } else {
+              showToast(`Equipped ${theme.name}`);
+            }
+            previewThemeId = null;
+            state.activeTheme = theme.id;
+            applyTheme(theme.id);
+            saveState(); renderHUD(); renderShop();
+          });
+        });
+      }
+
+      document.getElementById('hudCoins').addEventListener('click', () => {
+        previewThemeId = null;
+        renderShop();
+        document.getElementById('shopModal').classList.add('open');
+      });
+      document.getElementById('closeShopModal').addEventListener('click', closeShopModal);
+      document.getElementById('shopModal').addEventListener('click', (e) => {
+        if (!e.target.closest('.modal-sheet')) closeShopModal();
       });
 
       // Bundle Modal
@@ -1706,15 +2039,18 @@
         ctx.fillStyle = '#121212'; ctx.fillRect(0, 0, W, H);
         ctx.strokeStyle = '#f5a623'; ctx.lineWidth = 10; ctx.strokeRect(48, 48, W - 96, H - 96);
         ctx.fillStyle = '#f5a623'; ctx.font = 'bold 42px monospace';
-        ctx.fillText('CALISTHENICS RPG LOG', 96, 150);
+        ctx.fillText('BODY FORGE // LOG', 96, 150);
         const lvl = Math.floor(state.xp / 200) + 1;
+        const rank = getRankTitle(lvl);
         ctx.fillStyle = '#ece8df'; ctx.font = 'bold 120px sans-serif';
-        ctx.fillText(`LVL ${lvl}`, 96, 320);
+        ctx.fillText(`LVL ${lvl}`, 96, 310);
+        ctx.fillStyle = '#f5a623'; ctx.font = 'bold 40px monospace';
+        ctx.fillText(rank.toUpperCase(), 96, 370);
         ctx.font = 'bold 48px monospace'; ctx.fillStyle = '#6ea87a';
-        ctx.fillText(`STREAK: ${state.streak || 0} DAYS`, 96, 420);
+        ctx.fillText(`STREAK: ${state.streak || 0} DAYS`, 96, 450);
         ctx.fillStyle = '#ece8df';
-        ctx.fillText(`TOTAL XP: ${state.xp}`, 96, 500);
-        ctx.fillText(`WORKOUTS: ${state.totalWorkouts || 0}`, 96, 580);
+        ctx.fillText(`TOTAL XP: ${state.xp}`, 96, 530);
+        ctx.fillText(`WORKOUTS: ${state.totalWorkouts || 0}`, 96, 610);
         ctx.fillStyle = '#9e9a91'; ctx.font = 'bold 34px monospace';
         ctx.fillText(`DIFFICULTY: ${(state.bundle || 'intermediate').toUpperCase()}`, 96, H - 110);
 
@@ -1742,7 +2078,7 @@
         const off = drawShareCard();
         const a = document.createElement('a');
         a.href = off.toDataURL('image/png');
-        a.download = `calirpg-${shareFormat}-${todayKey()}.png`;
+        a.download = `body-forge-${shareFormat}-${todayKey()}.png`;
         a.click();
         showToast('PNG downloaded!');
       });
@@ -1792,6 +2128,7 @@
       });
 
       function renderAll() {
+        applyTheme(state.activeTheme || 'amber');
         updateEquipmentSummary();
         renderHUD();
         renderQuests();
@@ -1802,6 +2139,11 @@
         renderHoldDigits(0);
       }
 
+      if (!state.coinsResetToZero) {
+        state.coins = 0;
+        state.coinsResetToZero = true;
+        saveState();
+      }
       renderAll();
       if (!state.bundle) openBundleModal(false);
     })();
