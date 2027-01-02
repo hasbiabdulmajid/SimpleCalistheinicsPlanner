@@ -969,10 +969,13 @@
       <div class="modal-header">
         <div>
           <h3 class="modal-title">Cultivation Ranks</h3>
-          <p class="muted-note">Your Body Tempering progression stages.</p>
+          <p class="muted-note">Your Body Tempering progression stages & stats.</p>
         </div>
         <button class="close-btn" id="closeRanksModal">×</button>
       </div>
+      <span class="field-label" style="margin-top:0;">Body Stats</span>
+      <div id="bodyStatsGrid" style="display:grid; grid-template-columns:repeat(2, 1fr); gap:8px; margin-bottom:14px;"></div>
+      <span class="field-label">Realm Progression</span>
       <div id="ranksList" style="display:flex; flex-direction:column; gap:8px; margin-top:8px;"></div>
     </div>
   </div>
@@ -1101,6 +1104,7 @@
           xp: 0,
           coins: 0,
           coinsResetToZero: true,
+          stats: { str: 0, agi: 0, core: 0, end: 0, vit: 0 },
           streakFreezes: 0,
           xpBoostActive: false,
           unlockedThemes: ['amber'],
@@ -1229,13 +1233,29 @@
         return found ? found.title : 'Mortal Vessel';
       }
 
+      // Gradually increasing XP curve: LVL 1->2 needs 2000 XP (~1 week), +500 XP per level after
+      function getXpForNextLevel(level) {
+        return 2000 + (level - 1) * 500;
+      }
+
+      function getLevelInfo(totalXp) {
+        let level = 1;
+        let remaining = Math.max(0, totalXp || 0);
+        let needed = getXpForNextLevel(level);
+        while (remaining >= needed) {
+          remaining -= needed;
+          level++;
+          needed = getXpForNextLevel(level);
+        }
+        return { level, current: remaining, needed };
+      }
+
       function renderHUD() {
-        const level = Math.floor(state.xp / 200) + 1;
-        const cur = state.xp % 200;
+        const { level, current, needed } = getLevelInfo(state.xp);
         const rank = getRankTitle(level);
         document.getElementById('hudLevel').textContent = `LVL ${level} • ${rank}`;
-        document.getElementById('hudXpText').textContent = `${cur} / 200 XP`;
-        document.getElementById('hudXpFill').style.width = `${(cur / 200) * 100}%`;
+        document.getElementById('hudXpText').textContent = `${current} / ${needed} XP`;
+        document.getElementById('hudXpFill').style.width = `${(current / needed) * 100}%`;
         const coinsEl = document.getElementById('hudCoins');
         if (coinsEl) coinsEl.textContent = `🪙 ${state.coins || 0}`;
         document.getElementById('hudStreak').textContent = `🔥 ${state.streak || 0}d`;
@@ -1304,6 +1324,47 @@
         if (c.static === 0) return { warn: true, text: `Mix: ${summary} • Tip: Add 1 static hold for tendon tension.` };
         if (c.core === 0) return { warn: true, text: `Mix: ${summary} • Tip: Add 1 core exercise for stability.` };
         return { warn: false, text: `Balanced Menu: ${summary}` };
+      }
+
+      function getQuestProgress(dayIndex) {
+        const dayExercises = getExercisesForDay(dayIndex);
+        const bucket = getDayBucket(dayIndex);
+        let total = 0;
+        let done = 0;
+        dayExercises.forEach(ex => {
+          for (let i = 0; i < ex.sets; i++) {
+            total++;
+            if (bucket.sets[`${ex.id}_${i}`]?.done) done++;
+          }
+        });
+        const ratio = total > 0 ? done / total : 0;
+        return { done, total, ratio };
+      }
+
+      function updateCompleteButton() {
+        const activePlan = WEEK_PLAN.find(p => p.dayIndex === state.selectedDay) || WEEK_PLAN[0];
+        const bucket = getDayBucket(activePlan.dayIndex);
+        const btnDone = document.getElementById('btnCompleteQuest');
+        if (!btnDone) return;
+        if (bucket.questCompleted) {
+          btnDone.textContent = '✓ Quest Completed';
+          btnDone.disabled = true;
+          btnDone.style.opacity = '0.6';
+          return;
+        }
+        const { done, total, ratio } = getQuestProgress(activePlan.dayIndex);
+        const scaledXp = Math.round(activePlan.bonusXp * ratio);
+        const maxCoins = activePlan.type === 'boss' ? 100 : 50;
+        const scaledCoins = Math.round(maxCoins * ratio);
+        if (done === 0) {
+          btnDone.textContent = 'Check at least 1 set to complete';
+          btnDone.disabled = true;
+          btnDone.style.opacity = '0.6';
+        } else {
+          btnDone.textContent = `Complete Quest (${done}/${total} sets • +${scaledXp} XP • +${scaledCoins} 🪙)`;
+          btnDone.disabled = false;
+          btnDone.style.opacity = '1';
+        }
       }
 
       function renderDayStrip() {
@@ -1403,6 +1464,11 @@
             cb.addEventListener('change', () => {
               bucket.sets[setKey] = { done: cb.checked, val: inp.value };
               if (cb.checked) {
+                const today = todayKey();
+                if (state.lastWorkoutDate !== today) {
+                  state.streak = (state.streak || 0) + 1;
+                  state.lastWorkoutDate = today;
+                }
                 state.exerciseRecords[ex.name] = {
                   val: inp.value.trim() || ex.defaultVal,
                   date: new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }),
@@ -1410,12 +1476,15 @@
                 };
                 playBeep(760, 0.08);
                 state.coins = (state.coins || 0) + 10;
+                updateStatsForExercise(ex, 1);
                 addXp(ex.xp, `Set ${i + 1} logged • +10 🪙`);
                 renderRecords();
               } else {
                 state.coins = Math.max(0, (state.coins || 0) - 10);
+                updateStatsForExercise(ex, -1);
                 addXp(-ex.xp);
               }
+              updateCompleteButton();
               saveState();
             });
             inp.addEventListener('change', () => {
@@ -1429,16 +1498,16 @@
           list.appendChild(card);
         });
 
-        const btnDone = document.getElementById('btnCompleteQuest');
-        btnDone.textContent = bucket.questCompleted ? '✓ Quest Completed' : `Complete Daily Quest (+${activePlan.bonusXp} XP)`;
-        btnDone.disabled = !!bucket.questCompleted;
-        btnDone.style.opacity = bucket.questCompleted ? '0.6' : '1';
+        updateCompleteButton();
       }
 
       document.getElementById('btnCompleteQuest').addEventListener('click', () => {
         const activePlan = WEEK_PLAN.find(p => p.dayIndex === state.selectedDay) || WEEK_PLAN[0];
         const bucket = getDayBucket(activePlan.dayIndex);
         if (bucket.questCompleted) return;
+        const { done, total, ratio } = getQuestProgress(activePlan.dayIndex);
+        if (done === 0) return;
+
         bucket.questCompleted = true;
         const today = todayKey();
         if (state.lastWorkoutDate !== today) {
@@ -1446,12 +1515,16 @@
           state.lastWorkoutDate = today;
         }
         state.totalWorkouts = (state.totalWorkouts || 0) + 1;
+        const baseXp = Math.round(activePlan.bonusXp * ratio);
         const isBoosted = !!state.xpBoostActive;
-        const earnedXp = isBoosted ? activePlan.bonusXp * 2 : activePlan.bonusXp;
+        const earnedXp = isBoosted ? baseXp * 2 : baseXp;
         if (isBoosted) state.xpBoostActive = false;
-        const coinBonus = activePlan.type === 'boss' ? 100 : 50;
+        const maxCoins = activePlan.type === 'boss' ? 100 : 50;
+        const coinBonus = Math.round(maxCoins * ratio);
         state.coins = (state.coins || 0) + coinBonus;
-        state.history.unshift({ name: activePlan.name, date: new Date().toLocaleDateString(), xp: earnedXp });
+        if (!state.stats) state.stats = { str: 0, agi: 0, core: 0, end: 0, vit: 0 };
+        state.stats.vit = Math.max(0, (state.stats.vit || 0) + (activePlan.type === 'boss' ? 3 : 1));
+        state.history.unshift({ name: `${activePlan.name} (${done}/${total} sets)`, date: new Date().toLocaleDateString(), xp: earnedXp });
         addXp(earnedXp, isBoosted ? `2× XP Quest Complete! +${coinBonus} 🪙` : `Quest Complete! +${coinBonus} 🪙`);
         playBeep(880, 0.16);
         saveState();
@@ -1749,8 +1822,46 @@
       }, { passive: true });
 
       // Cultivation Ranks Modal
+      function updateStatsForExercise(ex, delta) {
+        if (!state.stats) state.stats = { str: 0, agi: 0, core: 0, end: 0, vit: 0 };
+        const tags = ex.tags || [];
+        if (tags.includes('PUSH') || tags.includes('PULL')) state.stats.str = Math.max(0, (state.stats.str || 0) + delta);
+        if (tags.includes('LEG') || ex.cat === 'explosive') state.stats.agi = Math.max(0, (state.stats.agi || 0) + delta);
+        if (ex.isCore || tags.includes('CORE')) state.stats.core = Math.max(0, (state.stats.core || 0) + delta);
+        if (ex.isStatic || ex.cat === 'static') state.stats.end = Math.max(0, (state.stats.end || 0) + delta);
+        if (ex.cat === 'mobility') state.stats.vit = Math.max(0, (state.stats.vit || 0) + delta);
+      }
+
+      function renderBodyStats() {
+        const grid = document.getElementById('bodyStatsGrid');
+        if (!grid) return;
+        const s = state.stats || { str: 0, agi: 0, core: 0, end: 0, vit: 0 };
+        const items = [
+          { label: 'STR', name: 'Strength', val: s.str || 0, desc: 'Push & Pull' },
+          { label: 'AGI', name: 'Agility', val: s.agi || 0, desc: 'Legs & Explosive' },
+          { label: 'CORE', name: 'Core', val: s.core || 0, desc: 'Core Tension' },
+          { label: 'END', name: 'Endurance', val: s.end || 0, desc: 'Static Holds' },
+          { label: 'VIT', name: 'Vitality', val: s.vit || 0, desc: 'Quests & Mobility' }
+        ];
+        grid.innerHTML = items.map(it => {
+          const statLvl = Math.floor(it.val / 10) + 1;
+          const pct = (it.val % 10) * 10;
+          return `
+            <div style="background:var(--bg-input); border:1px solid var(--border); border-radius:6px; padding:9px 10px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; font-family:var(--font-mono); font-size:11px; font-weight:900;">
+                <span style="color:var(--amber);">${it.label}</span>
+                <span>LVL ${statLvl}</span>
+              </div>
+              <div style="font-size:10px; color:var(--text-muted); margin:2px 0 6px;">${it.desc} • ${it.val} pts</div>
+              <div class="xp-track" style="height:5px;"><div class="xp-fill" style="width:${pct}%;"></div></div>
+            </div>
+          `;
+        }).join('');
+      }
+
       function openRanksModal() {
-        const level = Math.floor(state.xp / 200) + 1;
+        renderBodyStats();
+        const { level } = getLevelInfo(state.xp);
         const currentTitle = getRankTitle(level);
         const ascending = [...CULTIVATION_RANKS].reverse();
         const list = document.getElementById('ranksList');
@@ -1784,10 +1895,10 @@
       // Shop & Themes
       const ACCENT_THEMES = [
         { id: 'amber', name: 'Hazard Amber', color: '#f5a623', dark: '#9c6812', bg: '#121212', card: '#1b1b1b', input: '#232323', border: '#2e2e2e', borderStrong: '#454545', price: 0 },
-        { id: 'jade', name: 'Jade Cultivation', color: '#4ecdc4', dark: '#1e6e68', bg: '#0c1616', card: '#132222', input: '#192d2c', border: '#234140', borderStrong: '#346361', price: 150 },
-        { id: 'crimson', name: 'Crimson Iron', color: '#e85d4f', dark: '#8f2920', bg: '#180d0d', card: '#241414', input: '#2f1a1a', border: '#472525', borderStrong: '#693434', price: 150 },
-        { id: 'cobalt', name: 'Cobalt Steel', color: '#5b9df9', dark: '#244f94', bg: '#0d131d', card: '#141d2b', input: '#1b2638', border: '#273852', borderStrong: '#395278', price: 150 },
-        { id: 'mono', name: 'Stealth Mono', color: '#e5e2dc', dark: '#6d6a64', bg: '#0a0a0a', card: '#141414', input: '#1e1e1e', border: '#2c2c2c', borderStrong: '#484848', price: 200 }
+        { id: 'jade', name: 'Jade Cultivation', color: '#4ecdc4', dark: '#1e6e68', bg: '#0c1616', card: '#132222', input: '#192d2c', border: '#234140', borderStrong: '#346361', price: 1200 },
+        { id: 'crimson', name: 'Crimson Iron', color: '#e85d4f', dark: '#8f2920', bg: '#180d0d', card: '#241414', input: '#2f1a1a', border: '#472525', borderStrong: '#693434', price: 1200 },
+        { id: 'cobalt', name: 'Cobalt Steel', color: '#5b9df9', dark: '#244f94', bg: '#0d131d', card: '#141d2b', input: '#1b2638', border: '#273852', borderStrong: '#395278', price: 1200 },
+        { id: 'mono', name: 'Stealth Mono', color: '#e5e2dc', dark: '#6d6a64', bg: '#0a0a0a', card: '#141414', input: '#1e1e1e', border: '#2c2c2c', borderStrong: '#484848', price: 1800 }
       ];
 
       function applyTheme(themeId) {
@@ -1826,27 +1937,27 @@
               <div style="font-size:14px; font-weight:900;">❄️ Streak Freeze</div>
               <div class="muted-note" style="font-size:11px;">Owned: ${state.streakFreezes || 0} • Protects your streak on rest days.</div>
             </div>
-            <button class="icon-chip-btn" id="buyFreeze" style="border-color:var(--amber); color:var(--amber);">120 🪙</button>
+            <button class="icon-chip-btn" id="buyFreeze" style="border-color:var(--amber); color:var(--amber);">500 🪙</button>
           </div>
           <div class="shop-item">
             <div>
               <div style="font-size:14px; font-weight:900;">⚡ 2× XP Elixir</div>
               <div class="muted-note" style="font-size:11px;">${state.xpBoostActive ? 'Active for your next completed quest!' : 'Double XP on your next Daily Quest.'}</div>
             </div>
-            <button class="icon-chip-btn" id="buyBoost" ${state.xpBoostActive ? 'disabled style="opacity:0.5;"' : 'style="border-color:var(--amber); color:var(--amber);"'}>${state.xpBoostActive ? 'ACTIVE' : '80 🪙'}</button>
+            <button class="icon-chip-btn" id="buyBoost" ${state.xpBoostActive ? 'disabled style="opacity:0.5;"' : 'style="border-color:var(--amber); color:var(--amber);"'}>${state.xpBoostActive ? 'ACTIVE' : '350 🪙'}</button>
           </div>
         `;
         document.getElementById('buyFreeze').addEventListener('click', () => {
-          if ((state.coins || 0) < 120) return showToast('Not enough Spirit Coins');
-          state.coins -= 120;
+          if ((state.coins || 0) < 500) return showToast('Not enough Spirit Coins');
+          state.coins -= 500;
           state.streakFreezes = (state.streakFreezes || 0) + 1;
           saveState(); renderHUD(); renderShop(); showToast('Purchased Streak Freeze!');
         });
         const boostBtn = document.getElementById('buyBoost');
         if (!state.xpBoostActive) {
           boostBtn.addEventListener('click', () => {
-            if ((state.coins || 0) < 80) return showToast('Not enough Spirit Coins');
-            state.coins -= 80;
+            if ((state.coins || 0) < 350) return showToast('Not enough Spirit Coins');
+            state.coins -= 350;
             state.xpBoostActive = true;
             saveState(); renderHUD(); renderShop(); showToast('2× XP Elixir activated!');
           });
@@ -2040,7 +2151,7 @@
         ctx.strokeStyle = '#f5a623'; ctx.lineWidth = 10; ctx.strokeRect(48, 48, W - 96, H - 96);
         ctx.fillStyle = '#f5a623'; ctx.font = 'bold 42px monospace';
         ctx.fillText('BODY FORGE // LOG', 96, 150);
-        const lvl = Math.floor(state.xp / 200) + 1;
+        const lvl = getLevelInfo(state.xp).level;
         const rank = getRankTitle(lvl);
         ctx.fillStyle = '#ece8df'; ctx.font = 'bold 120px sans-serif';
         ctx.fillText(`LVL ${lvl}`, 96, 310);
